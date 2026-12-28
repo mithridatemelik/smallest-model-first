@@ -417,19 +417,22 @@ tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
         <div class="share-box">
 <pre id="postText">A small model, one step at a time — and how to turn that 2026 proof into a Linear Program for enterprise &amp; Claude Code cost savings.
 
-In late 2025, Meyerson et al. (arXiv:2511.09030) solved a 20-disk Towers of Hanoi — 1,048,575 dependent steps, 0 errors — using a small model (gpt-4.1-mini), one isolated step at a time, with ahead-by-k voting (k = 3).
+In late 2025, Meyerson et al. solved a 20-disk Towers of Hanoi — 1,048,575 dependent steps, 0 errors — using a small model (gpt-4.1-mini), one isolated step at a time, with ahead-by-k voting (k = 3).
 
 How to read the concentric visual above:
-- Each dot is one atomic, verifiable decision point (small enough to check deterministically or by vote) radiating from step 1 to 1,048,575.
-- Circle area = official Dec 2026 output price per 1M tokens: $0.50 golden core (Haiku 5.5 / GPT-6 Luna) up to $40 outer coral ring (Fable 5.2 / GPT-6.3 Astra) — an exact 80x spread.
-- Left hemisphere (coral walls): monolithic one-shot runs collapse at 255 (Apple '25), 432 (Claude-4 Sonnet), and ~2,100 steps (GPT-5 Thinking, ICLR '26) because prior errors in context cause self-conditioning — uncured by scaling size alone.
-- Right hemisphere (gold &amp; emerald spiral): ahead-by-k voting from the 1x core scales only as k = O(ln S), clearing all 1,048,575 steps at &lt;4% of a single frontier token pass.
+- Each dot is one atomic, verifiable decision point (checked deterministically or by vote) radiating from step 1 to 1,048,575.
+- Circle area = Dec 2026 output price per 1M tokens: $0.50 golden core (Haiku 5.5 / GPT-6 Luna) up to $40 outer coral ring (Fable 5.2 / GPT-6.3 Astra) — an exact 80× spread.
+- Left hemisphere (coral walls): monolithic one-shot runs collapse at 255 (Apple &#x27;25), 432 (Claude-4 Sonnet), and ~2,100 steps (GPT-5 Thinking, ICLR &#x27;26) because prior slips in context trigger self-conditioning — uncured by scaling size alone.
+- Right hemisphere (gold &amp; emerald spiral): ahead-by-k voting from the 1× core grows only logarithmically — k ≈ O(ln S) — clearing all 1,048,575 steps at &lt;4% of a single frontier pass.
 
 Applying this to Claude Code via Linear Programming:
-Taking logarithms turns multiplicative sprint reliability into an exact Linear Program: minimize Σ N_i c_{i,m} x_{i,m} subject to Σ N_i (−ln P_{i,m}) x_{i,m} ≤ −ln(T_target).
-On a 100-step Claude Code sprint (verified with scipy in our repo): routing search/lint/translation (45 steps) to Haiku 5.5, scoped test-gated edits (30 steps) 82% Haiku / 18% Sonnet, and refactors/architecture choke-points (25 steps) to Opus/Fable achieves 95.0% reliability for $3.94 — beating All-Sonnet (90.4% at $4.56) while cutting 71.7% vs All-Fable ($13.92) and 47.3% vs All-Opus ($7.48). Wire it today via Claude Code subagent model routing + deterministic test hooks or a lightweight local routing proxy.
+Taking logs turns sprint reliability into an exact Linear Program:
+• Minimize total cost: Σ (steps × model cost)
+• Subject to total risk: Σ [steps × −ln(step accuracy)] ≤ −ln(target SLA)
 
-Honest limits: write deterministic code wherever rules are formal; EPFL &amp; Apple ML (LEAD, arXiv:2603.06870, Mar 2026) showed rare choke-point steps need short lookahead; and automatic task decomposition remains open.
+On a 100-step Claude Code sprint (verified with scipy in our repo): routing search/lint/translation (45 steps) to Haiku 5.5, test-gated edits (30 steps) 82% Haiku / 18% Sonnet, and refactors/architecture (25 steps) to Opus/Fable achieves 95.0% reliability for $3.94 — beating All-Sonnet (90.4% at $4.56) while cutting 71.7% vs All-Fable ($13.92) and 47.3% vs All-Opus ($7.48). Wire it via Claude Code subagent routing + deterministic test hooks or a lightweight local proxy.
+
+Honest limits: write deterministic code where rules are formal; LEAD (Mar 2026) showed rare choke-points need short lookahead; automatic task decomposition remains open.
 
 Interactive Circos Astrolabe + Act 5 Claude Code LP Router:
 https://mithridatemelik.github.io/books/smallest-model-first/
@@ -438,7 +441,7 @@ All public books, PDFs, notebooks &amp; runnable Python/LP proofs:
 https://mithridatemelik.github.io/books/
 https://github.com/mithridatemelik/books
 
-A closing quatrain (ruba'i) — original verse inspired by Rumi and Khayyam:
+Closing quatrain (ruba&#x27;i), inspired by Rumi and Khayyam:
 
 Only in wonder did the smallest number, one, come into view,
 yet no number was ever built without the one in view.
@@ -450,7 +453,11 @@ Lekin adade sokhta nashud be yak dar nazar.
 Tanho tu yaki va mo shumori digarem,
 Faqat tu doni, ki kujo ravi az yak to digar.
 
-Sources: Meyerson et al. (arXiv:2511.09030), Shojaee et al. (arXiv:2506.06941), Sinha et al. (ICLR 2026, arXiv:2509.09677), Pushkin &amp; Abb&eacute; (arXiv:2603.06870).</pre>
+Clickable sources:
+• Meyerson et al. (MAKER): https://arxiv.org/abs/2511.09030
+• Shojaee et al. (Apple): https://arxiv.org/abs/2506.06941
+• Sinha et al. (ICLR 2026): https://arxiv.org/abs/2509.09677
+• Pushkin &amp; Abbé (LEAD): https://arxiv.org/abs/2603.06870</pre>
           <div class="dock-group">
             <button type="button" class="btn gold" id="copyBtn">Copy LinkedIn Post</button>
             <a class="btn" href="social-card-1200x1200.png" download="smallest-model-first-2026-card.png" style="text-decoration:none;display:inline-flex;align-items:center;">Download 1200&times;1200 Card</a>
