@@ -109,7 +109,9 @@ a:hover { color: #F9D77F; }
   font-size: 0.77rem;
   color: var(--orbit);
 }
+.topbar-meta a { white-space: nowrap; }
 .topbar-meta b { color: var(--gold); font-weight: 600; }
+main { display: flex; flex-direction: column; gap: 16px; }
 
 /* Layman Guide Above the Visual (Instant 5-Second Interpretation) */
 .layman-strip {
@@ -561,72 +563,8 @@ tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
 <div class="page">
   <header class="topbar">
     <h1 id="main-content" tabindex="-1">Smallest model first</h1>
-    <div class="topbar-meta">Circos Astrolabe &middot; <b>80&times;</b> Dec 2026 Spread &middot; <b>1,048,575</b> Steps, <b>0</b> Errors &middot; <b>&minus;71.7%</b> Claude Code LP &middot; <button type="button" class="btn gold" id="openVideoBtn" style="padding:5px 11px;min-block-size:28px;font-size:0.74rem;margin-left:4px;">&#9654; Watch Annotated Walkthrough</button> &middot; <a href="https://mithridatemelik.github.io/books/">Books &amp; PDFs &nearr;</a></div>
+    <div class="topbar-meta">Circos Astrolabe &middot; <b>80&times;</b> Dec 2026 Spread &middot; <b>1,048,575</b> Steps, <b>0</b> Errors &middot; <b>&minus;71.7%</b> Claude Code LP &middot; <button type="button" class="btn gold" id="openVideoBtn" style="padding:5px 11px;min-block-size:28px;font-size:0.74rem;margin-left:4px;">&#9654; Watch Annotated Walkthrough</button> &middot; <a href="#askCalc">Savings Calculator &darr;</a> &middot; <a href="https://mithridatemelik.github.io/books/">Books &amp; PDFs &nearr;</a></div>
   </header>
-
-  <section class="layman-strip" aria-label="Plain-English guide to reading this visualization">
-    <p class="layman-lead"><strong>In plain English:</strong> Imagine stacking <strong>1,048,575 bricks</strong> where one slip ruins the whole tower. Paying one <strong>$40</strong> genius to do it in one breath fails early; paying a <strong>$0.50</strong> apprentice to check every single brick finishes with <strong>zero errors</strong> for under <strong>4%</strong> of the cost. Click <strong>Tabs 1&ndash;5</strong> below to step through the entire proof.</p>
-    <div class="layman-pills">
-      <div class="lpill gold"><b>&#9679; Each Dot = 1 Checked Step</b>One tiny, verifiable decision radiating outward from step 1 to 1,048,575.</div>
-      <div class="lpill cyan"><b>&#9711; Circle Area = Model Price</b>Golden center &ldquo;1&rdquo; = $0.50/M (Haiku 5.5 / Luna); outer rim = $40/M (80&times; bigger area).</div>
-      <div class="lpill ember"><b>&#9680; Left Half = Giant Collapse</b>Coral arcs show where one-shot runs shatter: 255, 432, and ~2,100 steps (ICLR &rsquo;26).</div>
-      <div class="lpill emerald"><b>&#9681; Right Half &amp; Tab 5 = Savings</b>Gold/emerald spiral clears 1M+ steps; Tab 5 routes Claude Code for &minus;71.7% cost.</div>
-    </div>
-
-    <div class="ask-box">
-      <div class="ask-head">
-        <h2 id="askHeading">Start With a Simple Question &mdash; Test Any Prompt &amp; See Instant Savings</h2>
-        <span class="ask-sub">Click a real question or type your own workflow to calculate exact Dec 2026 cost &amp; jump to the proof tab.</span>
-      </div>
-      <div class="ask-presets" role="group" aria-label="Example prompts">
-        <button type="button" class="preset-btn" data-preset="claude" aria-pressed="true">Refactor 200 files in Claude Code (100 steps)</button>
-        <button type="button" class="preset-btn" data-preset="agent" aria-pressed="false">Run a 1,000-step AI agent cleanly</button>
-        <button type="button" class="preset-btn" data-preset="million" aria-pressed="false">Finish 1,048,575 steps with zero errors</button>
-        <button type="button" class="preset-btn" data-preset="triage" aria-pressed="false">Classify 50,000 support tickets daily</button>
-      </div>
-      <form class="ask-form" id="askForm" aria-labelledby="askHeading" novalidate>
-        <div class="ask-field">
-          <label for="userTask">Your question or task</label>
-          <input type="text" id="userTask" name="userTask" value="Refactor 200 files in Claude Code" maxlength="160" enterkeyhint="done">
-        </div>
-        <div class="ask-field">
-          <label for="userSteps">Total steps</label>
-          <input type="number" id="userSteps" name="userSteps" inputmode="numeric" min="1" max="5000000" value="100" required>
-        </div>
-        <div class="ask-field">
-          <label for="userMix">Workflow profile</label>
-          <select id="userMix" name="userMix">
-            <option value="claude" selected>Claude Code Sprint (45% routine &middot; 30% tests &middot; 25% deep)</option>
-            <option value="agent">Verifiable Agent Chain (k-voted $0.50 core)</option>
-            <option value="triage">Bulk Classification / Extraction (95% small &middot; 5% review)</option>
-            <option value="deep">Heavy Architecture / Proof (30% small &middot; 70% frontier)</option>
-          </select>
-        </div>
-        <button type="submit" class="btn gold ask-submit">Calculate Savings</button>
-      </form>
-      <div class="ask-result" id="askResult" aria-live="polite" aria-atomic="true">
-        <div class="ask-stat ember">
-          <span class="ask-stat-k">All-Flagship ($40/M)</span>
-          <output class="ask-stat-v" id="outFlagship">$13.92</output>
-          <span class="ask-stat-sub" id="outFlagshipSub">100 steps &middot; 1-shot risk rises past 255 steps</span>
-        </div>
-        <div class="ask-stat gold">
-          <span class="ask-stat-k">Smallest-Model-First</span>
-          <output class="ask-stat-v" id="outRouted">$3.94</output>
-          <span class="ask-stat-sub" id="outRoutedSub">95.0% SLA &middot; 45 Haiku / 30 mixed / 25 Opus-Fable</span>
-        </div>
-        <div class="ask-stat save">
-          <span class="ask-stat-k">Verified Savings</span>
-          <output class="ask-stat-v" id="outSavings">$9.98 (&minus;71.7%)</output>
-          <span class="ask-stat-sub" id="outSavingsSub">Beats All-Sonnet ($4.56 @ 90.4%) by 13.6%</span>
-        </div>
-        <div class="ask-plan">
-          <span id="outHow"><strong>End-to-end plan:</strong> Route search/lint to $0.50 Haiku 5.5, gate edits with tests (82% Haiku / 18% Sonnet), escalate only the 25 complex refactors.</span>
-          <button type="button" class="btn ask-jump" id="jumpProofBtn" data-target-scene="4">See Proof in Tab 5 (Claude Code LP) &rarr;</button>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <main>
     <section class="stage-card" id="observatoryShell" aria-label="Unified Circos Astrolabe Proof Observatory">
@@ -679,6 +617,70 @@ tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
         <span><strong style="color:var(--gold);">Dots:</strong> Each dot = an atomic, verifiable decision step (not an arbitrary chunk) moving from 1 to 1,048,575.</span>
         <span><strong style="color:var(--emerald);">Colors:</strong> <span style="color:var(--gold);">Gold</span> = clean step &middot; <span style="color:var(--emerald);">Emerald</span> = <em>k</em>-vote consensus &middot; <span style="color:var(--ember);">Coral</span> = monolithic collapse wall &amp; $40/M frontier ring.</span>
         <span><strong style="color:var(--cyan);">Rings &amp; Code:</strong> Ring area = Dec 2026 output price ($0.50 &rarr; $40/M, 80&times; spread); Act 5 solves the exact LP (&minus;71.7% in Claude Code) &mdash; <a href="https://github.com/mithridatemelik/books/tree/main/projects/05_smallest_model_first">run the Python &amp; LP code &nearr;</a></span>
+      </div>
+    </section>
+
+    <section class="layman-strip" id="askCalc" aria-label="Plain-English guide and interactive prompt savings calculator">
+      <p class="layman-lead"><strong>In plain English:</strong> Imagine stacking <strong>1,048,575 bricks</strong> where one slip ruins the whole tower. Paying one <strong>$40</strong> genius to do it in one breath fails early; paying a <strong>$0.50</strong> apprentice to check every single brick finishes with <strong>zero errors</strong> for under <strong>4%</strong> of the cost. Click <strong>Tabs 1&ndash;5</strong> above or test your own prompt below.</p>
+      <div class="layman-pills">
+        <div class="lpill gold"><b>&#9679; Each Dot = 1 Checked Step</b>One tiny, verifiable decision radiating outward from step 1 to 1,048,575.</div>
+        <div class="lpill cyan"><b>&#9711; Circle Area = Model Price</b>Golden center &ldquo;1&rdquo; = $0.50/M (Haiku 5.5 / Luna); outer rim = $40/M (80&times; bigger area).</div>
+        <div class="lpill ember"><b>&#9680; Left Half = Giant Collapse</b>Coral arcs show where one-shot runs shatter: 255, 432, and ~2,100 steps (ICLR &rsquo;26).</div>
+        <div class="lpill emerald"><b>&#9681; Right Half &amp; Tab 5 = Savings</b>Gold/emerald spiral clears 1M+ steps; Tab 5 routes Claude Code for &minus;71.7% cost.</div>
+      </div>
+
+      <div class="ask-box">
+        <div class="ask-head">
+          <h2 id="askHeading">Start With a Simple Question &mdash; Test Any Prompt &amp; See Instant Savings</h2>
+          <span class="ask-sub">Click a real question or type your own workflow to calculate exact Dec 2026 cost &amp; jump to the proof tab.</span>
+        </div>
+        <div class="ask-presets" role="group" aria-label="Example prompts">
+          <button type="button" class="preset-btn" data-preset="claude" aria-pressed="true">Refactor 200 files in Claude Code (100 steps)</button>
+          <button type="button" class="preset-btn" data-preset="agent" aria-pressed="false">Run a 1,000-step AI agent cleanly</button>
+          <button type="button" class="preset-btn" data-preset="million" aria-pressed="false">Finish 1,048,575 steps with zero errors</button>
+          <button type="button" class="preset-btn" data-preset="triage" aria-pressed="false">Classify 50,000 support tickets daily</button>
+        </div>
+        <form class="ask-form" id="askForm" aria-labelledby="askHeading" novalidate>
+          <div class="ask-field">
+            <label for="userTask">Your question or task</label>
+            <input type="text" id="userTask" name="userTask" value="Refactor 200 files in Claude Code" maxlength="160" enterkeyhint="done">
+          </div>
+          <div class="ask-field">
+            <label for="userSteps">Total steps</label>
+            <input type="number" id="userSteps" name="userSteps" inputmode="numeric" min="1" max="5000000" value="100" required>
+          </div>
+          <div class="ask-field">
+            <label for="userMix">Workflow profile</label>
+            <select id="userMix" name="userMix">
+              <option value="claude" selected>Claude Code Sprint (45% routine &middot; 30% tests &middot; 25% deep)</option>
+              <option value="agent">Verifiable Agent Chain (k-voted $0.50 core)</option>
+              <option value="triage">Bulk Classification / Extraction (95% small &middot; 5% review)</option>
+              <option value="deep">Heavy Architecture / Proof (30% small &middot; 70% frontier)</option>
+            </select>
+          </div>
+          <button type="submit" class="btn gold ask-submit">Calculate Savings</button>
+        </form>
+        <div class="ask-result" id="askResult" aria-live="polite" aria-atomic="true">
+          <div class="ask-stat ember">
+            <span class="ask-stat-k">All-Flagship ($40/M)</span>
+            <output class="ask-stat-v" id="outFlagship">$13.92</output>
+            <span class="ask-stat-sub" id="outFlagshipSub">100 steps &middot; 1-shot risk rises past 255 steps</span>
+          </div>
+          <div class="ask-stat gold">
+            <span class="ask-stat-k">Smallest-Model-First</span>
+            <output class="ask-stat-v" id="outRouted">$3.94</output>
+            <span class="ask-stat-sub" id="outRoutedSub">95.0% SLA &middot; 45 Haiku / 30 mixed / 25 Opus-Fable</span>
+          </div>
+          <div class="ask-stat save">
+            <span class="ask-stat-k">Verified Savings</span>
+            <output class="ask-stat-v" id="outSavings">$9.98 (&minus;71.7%)</output>
+            <span class="ask-stat-sub" id="outSavingsSub">Beats All-Sonnet ($4.56 @ 90.4%) by 13.6%</span>
+          </div>
+          <div class="ask-plan">
+            <span id="outHow"><strong>End-to-end plan:</strong> Route search/lint to $0.50 Haiku 5.5, gate edits with tests (82% Haiku / 18% Sonnet), escalate only the 25 complex refactors.</span>
+            <button type="button" class="btn ask-jump" id="jumpProofBtn" data-target-scene="4">See Proof in Tab 5 (Claude Code LP) &rarr;</button>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -820,7 +822,7 @@ Links &amp; Proofs:
     <h2 id="vidDialogTitle">Annotated Walkthrough &mdash; How Every Dot, Ring &amp; Tab Works (End-to-End)</h2>
     <button type="button" class="btn" id="closeVideoBtn">Close &times;</button>
   </div>
-  <video id="walkthroughVideo" controls preload="metadata" poster="social-card-1200x1200.png">
+  <video id="walkthroughVideo" controls preload="metadata" poster="circos-eye-thumbnail.png">
     <source src="circos-astrolabe-walkthrough-2026.mp4" type="video/mp4">
     <track src="walkthrough-captions.vtt" kind="captions" srclang="en" label="English" default>
   </video>
