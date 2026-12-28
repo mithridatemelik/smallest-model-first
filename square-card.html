@@ -44,16 +44,28 @@ h1 {
   white-space: nowrap;
 }
 .stage { display: flex; justify-content: center; align-items: center; }
-canvas { display: block; width: 1104px; height: 800px; }
-.verse {
+canvas { display: block; width: 1104px; height: 778px; }
+.verse-wrap {
   border-left: 3px solid #E8BE54;
   padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.verse-tag {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #E8BE54;
+}
+.verse {
   display: grid;
   grid-template-columns: 1.06fr 0.94fr;
   gap: 24px;
 }
-.verse .en { font-family: "Noto Serif", Georgia, serif; font-size: 17.8px; line-height: 1.5; color: #F6ECD4; }
-.verse .tg { font-family: "Noto Serif", Georgia, serif; font-size: 16.4px; line-height: 1.54; color: #9FA8E8; }
+.verse .en { font-family: "Noto Serif", Georgia, serif; font-size: 17.6px; line-height: 1.48; color: #F6ECD4; }
+.verse .tg { font-family: "Noto Serif", Georgia, serif; font-size: 16.2px; line-height: 1.52; color: #9FA8E8; }
 .verse span { display: block; white-space: nowrap; }
 .foot {
   display: flex;
@@ -81,18 +93,21 @@ canvas { display: block; width: 1104px; height: 800px; }
     <canvas id="c" width="2208" height="1600"></canvas>
   </div>
 
-  <div class="verse">
-    <div class="en">
-      <span>Only in wonder did the smallest number, one, come into view,</span>
-      <span>yet no number was ever built without the one in view.</span>
-      <span>You alone are one, and we are the other numbers;</span>
-      <span>only You know where You go, from one to the next.</span>
-    </div>
-    <div class="tg" lang="tg-Latn">
-      <span>Juz bo hayrat kamtarin shumor, yak, naomad peshi nazar,</span>
-      <span>Lekin adade sokhta nashud be yak dar nazar.</span>
-      <span>Tanho tu yaki va mo shumori digarem,</span>
-      <span>Faqat tu doni, ki kujo ravi az yak to digar.</span>
+  <div class="verse-wrap">
+    <div class="verse-tag">Original Quatrain (Ruba'i) &middot; Inspired by the Mathematical Poetry of Omar Khayy&aacute;m &amp; Rumi</div>
+    <div class="verse">
+      <div class="en">
+        <span>Only in wonder did the smallest number, one, come into view,</span>
+        <span>yet no number was ever built without the one in view.</span>
+        <span>You alone are one, and we are the other numbers;</span>
+        <span>only You know where You go, from one to the next.</span>
+      </div>
+      <div class="tg" lang="tg-Latn">
+        <span>Juz bo hayrat kamtarin shumor, yak, naomad peshi nazar,</span>
+        <span>Lekin adade sokhta nashud be yak dar nazar.</span>
+        <span>Tanho tu yaki va mo shumori digarem,</span>
+        <span>Faqat tu doni, ki kujo ravi az yak to digar.</span>
+      </div>
     </div>
   </div>
 
