@@ -631,28 +631,37 @@ tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
 
       <div class="ask-box">
         <div class="ask-head">
-          <h2 id="askHeading">Start With a Simple Question &mdash; Test Any Prompt &amp; See Instant Savings</h2>
-          <span class="ask-sub">Click a real question or type your own workflow to calculate exact Dec 2026 cost &amp; jump to the proof tab.</span>
+          <h2 id="askHeading">Benchmark Cost &amp; Savings Calculator &mdash; Pick a Curated Scenario</h2>
+          <span class="ask-sub">Select a verified engineering or enterprise task below (and optionally scale total steps) to see exact Dec 2026 cost &amp; jump straight to the proof tab.</span>
         </div>
-        <div class="ask-presets" role="group" aria-label="Example prompts">
-          <button type="button" class="preset-btn" data-preset="claude" aria-pressed="true">Refactor 200 files in Claude Code (100 steps)</button>
-          <button type="button" class="preset-btn" data-preset="agent" aria-pressed="false">Run a 1,000-step AI agent cleanly</button>
-          <button type="button" class="preset-btn" data-preset="million" aria-pressed="false">Finish 1,048,575 steps with zero errors</button>
-          <button type="button" class="preset-btn" data-preset="triage" aria-pressed="false">Classify 50,000 support tickets daily</button>
+        <div class="ask-presets" role="group" aria-label="Quick scenario shortcuts">
+          <button type="button" class="preset-btn" data-preset="claude" aria-pressed="true">Claude Code Refactor (100 steps)</button>
+          <button type="button" class="preset-btn" data-preset="agent" aria-pressed="false">1,000-Step AI Agent</button>
+          <button type="button" class="preset-btn" data-preset="million" aria-pressed="false">1,048,575 Zero-Error Chain</button>
+          <button type="button" class="preset-btn" data-preset="triage" aria-pressed="false">50,000 Support Tickets / Day</button>
         </div>
         <form class="ask-form" id="askForm" aria-labelledby="askHeading" novalidate>
           <div class="ask-field">
-            <label for="userTask">Your question or task</label>
-            <input type="text" id="userTask" name="userTask" value="Refactor 200 files in Claude Code" maxlength="160" enterkeyhint="done">
+            <label for="userTask">Curated task scenario</label>
+            <select id="userTask" name="userTask">
+              <option value="claude" selected>Refactor 200 files in Claude Code (100 steps &middot; Verified scipy LP)</option>
+              <option value="agent">Run a 1,000-step verifiable AI agent (k=3 voted $0.50 core)</option>
+              <option value="million">Complete 1,048,575 zero-error steps (MAKER 20-disk benchmark)</option>
+              <option value="triage">Classify 50,000 support tickets daily (95% small / 5% audit)</option>
+              <option value="invoices">Extract JSON from 10,000 invoices/contracts (schema-checked)</option>
+              <option value="tests">Generate &amp; verify 500 repo unit tests (Claude Code LP)</option>
+              <option value="docs">Translate &amp; lint 25,000 documentation strings (small-first)</option>
+              <option value="arch">Design distributed architecture (30% prep / 70% frontier)</option>
+            </select>
           </div>
           <div class="ask-field">
             <label for="userSteps">Total steps</label>
             <input type="number" id="userSteps" name="userSteps" inputmode="numeric" min="1" max="5000000" value="100" required>
           </div>
           <div class="ask-field">
-            <label for="userMix">Workflow profile</label>
+            <label for="userMix">Routing model</label>
             <select id="userMix" name="userMix">
-              <option value="claude" selected>Claude Code Sprint (45% routine &middot; 30% tests &middot; 25% deep)</option>
+              <option value="claude" selected>Claude Code Sprint LP (45% routine &middot; 30% tests &middot; 25% deep)</option>
               <option value="agent">Verifiable Agent Chain (k-voted $0.50 core)</option>
               <option value="triage">Bulk Classification / Extraction (95% small &middot; 5% review)</option>
               <option value="deep">Heavy Architecture / Proof (30% small &middot; 70% frontier)</option>
@@ -1719,12 +1728,16 @@ Links &amp; Proofs:
   });
   vidDialog.addEventListener("close", () => { if (vidEl) vidEl.pause(); });
 
-  // Interactive Prompt-to-Savings Calculator (Dec 2026 pricing + exact MAKER & scipy LP economics)
+  // Curated Benchmark-Backed Savings Calculator (Dec 2026 pricing + exact MAKER & scipy LP economics)
   const ASK_PRESETS = {
-    claude:  { task: "Refactor 200 files in Claude Code", steps: 100,     mix: "claude" },
-    agent:   { task: "Run a 1,000-step AI agent cleanly", steps: 1000,    mix: "agent" },
-    million: { task: "Finish 1,048,575 steps with zero errors", steps: 1048575, mix: "agent" },
-    triage:  { task: "Classify 50,000 support tickets daily", steps: 50000, mix: "triage" }
+    claude:   { label: "Refactor 200 files in Claude Code", steps: 100,     mix: "claude" },
+    agent:    { label: "Run a 1,000-step verifiable AI agent", steps: 1000, mix: "agent" },
+    million:  { label: "Complete 1,048,575 zero-error steps", steps: 1048575, mix: "agent" },
+    triage:   { label: "Classify 50,000 support tickets daily", steps: 50000, mix: "triage" },
+    invoices: { label: "Extract JSON from 10,000 invoices/contracts", steps: 10000, mix: "triage" },
+    tests:    { label: "Generate & verify 500 repo unit tests", steps: 500, mix: "claude" },
+    docs:     { label: "Translate & lint 25,000 documentation strings", steps: 25000, mix: "triage" },
+    arch:     { label: "Design distributed system architecture", steps: 50, mix: "deep" }
   };
   const presetBtns = Array.from(document.querySelectorAll(".preset-btn"));
   const askForm = $("askForm");
@@ -1743,7 +1756,8 @@ Links &amp; Proofs:
     const rawSteps = Number(userStepsEl.value);
     const steps = Number.isFinite(rawSteps) && rawSteps >= 1 ? Math.min(5000000, Math.round(rawSteps)) : 100;
     const mix = userMixEl.value;
-    const taskLabel = (userTaskEl.value || "your workflow").trim();
+    const presetObj = ASK_PRESETS[userTaskEl.value] || ASK_PRESETS.claude;
+    const taskLabel = presetObj.label;
 
     let flagshipCost, routedCost, routedSub, savingsSub, howText, targetScene, jumpLabel;
     if (mix === "claude") {
@@ -1814,21 +1828,25 @@ Links &amp; Proofs:
     jumpProofBtn.textContent = jumpLabel;
   }
 
+  function applyScenario(key) {
+    const p = ASK_PRESETS[key];
+    if (!p) return;
+    userTaskEl.value = key;
+    userStepsEl.value = String(p.steps);
+    userMixEl.value = p.mix;
+    presetBtns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.preset === key)));
+    runSavingsCalc();
+  }
+
   presetBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const p = ASK_PRESETS[btn.dataset.preset];
-      if (!p) return;
-      presetBtns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
-      userTaskEl.value = p.task;
-      userStepsEl.value = String(p.steps);
-      userMixEl.value = p.mix;
-      runSavingsCalc();
-    });
+    btn.addEventListener("click", () => applyScenario(btn.dataset.preset));
   });
+
+  userTaskEl.addEventListener("change", () => applyScenario(userTaskEl.value));
+  userMixEl.addEventListener("change", () => runSavingsCalc());
 
   askForm.addEventListener("submit", (e) => {
     e.preventDefault();
-    presetBtns.forEach((b) => b.setAttribute("aria-pressed", "false"));
     runSavingsCalc();
   });
 
