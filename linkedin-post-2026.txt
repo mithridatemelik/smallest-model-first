@@ -1,0 +1,33 @@
+A small model, one step at a time — and why the proof still holds going into 2027.
+
+In late 2025, Meyerson et al. (Cognizant AI Lab & UT Austin, arXiv:2511.09030) solved a 20-disk Towers of Hanoi: 1,048,575 dependent moves in a row with zero errors. They did not use the largest model. They used a small one (gpt-4.1-mini), isolated one move at a time, and ran ahead-by-k voting (k = 3) with red-flagging on every step.
+
+Does that thesis still hold after a full year of 2026 frontier models? Three independent proofs say yes:
+
+1. Compounding probability never negotiates. Even at 99.78% per-step accuracy (q = 0.22%), an unchecked run has a 50% failure horizon of just 315 steps and drops below 1% by step 2,091. With ahead-by-k voting, required votes grow only logarithmically — O(ln S) — so scaling 1,000x from 1,023 to 1,048,575 steps moves k from 2 to 3.
+
+2. ICLR 2026 proved model size alone doesn't fix long-horizon drift. Sinha et al. (Cambridge & Max Planck, arXiv:2509.09677) showed models suffer from "self-conditioning" — earlier slips in context trigger cascading errors. Even with the exact plan given upfront, single-turn execution capped at 432 steps (Claude-4 Sonnet) and ~2,100 steps (GPT-5 Thinking) — 500x short of a million steps without step isolation.
+
+3. The 80x price spread is still intact in December 2026. Flagship output tokens (Claude Fable 5.2, GPT-6.3 Astra at $40/M) still cost 80x small models (Claude Haiku 5.5, GPT-6 Luna at $0.50/M). Three voted small-model calls per step still spend under 4% of a single frontier pass per token.
+
+Three honest limits, to be fair:
+- Where rules are purely deterministic, write code instead of voting with an LLM.
+- EPFL & Apple ML (LEAD, arXiv:2603.06870, Mar 2026) showed memoryless atomic steps can hit a "no-recovery bottleneck" on rare choke-point steps unless paired with short local lookahead.
+- Automatically decomposing open-ended real-world tasks into verifiable atomic steps is still unsolved — and that is the engineering problem worth building on.
+
+What I take from it: the size and checkability of the step matter more than the size of the model. Any number can be built from one.
+
+Interactive concentric observatory (models, 80x price rings, and live 1M-step simulation):
+https://mithridatemelik.github.io/smallest-model-first/
+
+Only in wonder did the smallest number, one, come into view,
+yet no number was ever built without the one in view.
+You alone are one, and we are the other numbers;
+only You know where You go, from one to the next.
+
+Juz bo hayrat kamtarin shumor, yak, naomad peshi nazar,
+Lekin adade sokhta nashud be yak dar nazar.
+Tanho tu yaki va mo shumori digarem,
+Faqat tu doni, ki kujo ravi az yak to digar.
+
+Sources: Meyerson et al. (arXiv:2511.09030), Shojaee et al. (arXiv:2506.06941), Sinha et al. (ICLR 2026, arXiv:2509.09677), Pushkin & Abbé (arXiv:2603.06870).

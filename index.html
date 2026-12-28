@@ -1,0 +1,1644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smallest Model First — 2026 Proof &amp; Concentric Observatory</title>
+<meta name="description" content="A proof-based interactive observatory showing why checked small-model steps beat monolithic frontier runs across 1,048,575 moves — validated with 2026 ICLR/EPFL research and Dec 2026 80x pricing.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Smallest Model First — 2026 Proof &amp; Concentric Observatory">
+<meta property="og:description" content="Concentric circle-in-circle observatory uniting 2026 model pricing (80x spread), ICLR 2026 long-horizon self-conditioning limits, and Gambler's Ruin voting across 1,048,575 steps.">
+<meta property="og:url" content="https://mithridatemelik.github.io/smallest-model-first/">
+<meta property="og:image" content="https://mithridatemelik.github.io/smallest-model-first/social-card-1200x1200.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Smallest Model First — 2026 Proof &amp; Concentric Observatory">
+<meta name="twitter:description" content="1,048,575 steps, 0 errors, and an 80x frontier-to-small price spread verified in December 2026.">
+<meta name="twitter:image" content="https://mithridatemelik.github.io/smallest-model-first/social-card-1200x1200.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Serif:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-void: #070A1F;
+  --bg-deep: #0D1130;
+  --bg-panel: #131840;
+  --bg-elev: #191F52;
+  --gold: #E8BE54;
+  --gold-soft: rgba(232, 190, 84, 0.16);
+  --cream: #F6ECD4;
+  --orbit: #9FA8E8;
+  --muted: #7C86C6;
+  --ember: #EC8668;
+  --ember-soft: rgba(236, 134, 104, 0.16);
+  --emerald: #44D7A8;
+  --emerald-soft: rgba(68, 215, 168, 0.14);
+  --rule: #2A316E;
+  --rule-hi: #3F4994;
+  --font-display: "Noto Serif", Georgia, "Times New Roman", serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+body {
+  margin: 0;
+  background:
+    radial-gradient(1200px 680px at 50% -120px, rgba(64, 78, 178, 0.28), transparent 70%),
+    radial-gradient(900px 540px at 85% 32%, rgba(232, 190, 84, 0.06), transparent 65%),
+    var(--bg-void);
+  color: var(--cream);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.skip-link {
+  position: absolute;
+  inset-block-start: 12px;
+  inset-inline-start: 12px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: var(--gold);
+  color: var(--bg-void);
+  font-weight: 600;
+  text-decoration: none;
+}
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+a { color: var(--gold); text-underline-offset: 3px; }
+a:hover { color: #F7D47A; }
+:where(a, button, input, select, [tabindex="0"]):focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 28px 20px 80px;
+}
+
+/* Header */
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-block-end: 26px;
+}
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gold);
+  background: rgba(232, 190, 84, 0.1);
+  border: 1px solid rgba(232, 190, 84, 0.34);
+  border-radius: 999px;
+  padding: 5px 14px;
+}
+.hero h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2rem, 4.2vw, 3.1rem);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.hero-sub {
+  margin: 0;
+  max-width: 68ch;
+  color: var(--orbit);
+  font-size: 1.05rem;
+}
+
+/* Unified Observatory Card */
+.observatory-shell {
+  background: linear-gradient(180deg, rgba(22, 27, 72, 0.94), rgba(12, 16, 46, 0.98));
+  border: 1px solid var(--rule-hi);
+  border-radius: 22px;
+  padding: 20px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(246, 236, 212, 0.08);
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 780px;
+}
+
+.cinema-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block-end: 14px;
+  margin-block-end: 16px;
+  border-bottom: 1px solid var(--rule);
+}
+.scene-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.scene-btn {
+  font: 500 0.82rem/1.2 var(--font-mono);
+  color: var(--orbit);
+  background: rgba(13, 17, 48, 0.85);
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  padding: 8px 13px;
+  min-block-size: 38px;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+.scene-btn:hover {
+  border-color: var(--gold);
+  color: var(--cream);
+}
+.scene-btn.active {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--bg-void);
+  font-weight: 600;
+}
+.transport {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.btn-primary, .btn-ghost {
+  font: 600 0.86rem/1 var(--font-body);
+  border-radius: 10px;
+  padding: 10px 16px;
+  min-block-size: 40px;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+.btn-primary {
+  background: var(--gold);
+  color: var(--bg-void);
+  border: 1px solid var(--gold);
+}
+.btn-primary:hover { background: #F5CF6B; }
+.btn-ghost {
+  background: rgba(13, 17, 48, 0.9);
+  color: var(--cream);
+  border: 1px solid var(--rule-hi);
+}
+.btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+/* Stage Grid: Giant Concentric Canvas + Control & Proof Telemetry Rail */
+.stage-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.38fr) minmax(300px, 0.88fr);
+  gap: 20px;
+  align-items: start;
+}
+@media (max-width: 920px) {
+  .stage-grid { grid-template-columns: 1fr; }
+}
+
+.canvas-wrap {
+  position: relative;
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 50% 48%, rgba(35, 45, 118, 0.45), rgba(7, 10, 31, 0.96) 72%);
+  border: 1px solid var(--rule);
+  overflow: hidden;
+  padding: 10px;
+}
+#orrery {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+}
+
+.caption-strip {
+  margin-block-start: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(7, 10, 31, 0.82);
+  border: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.caption-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--gold);
+}
+.caption-text {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--cream);
+  line-height: 1.48;
+}
+.progress-track {
+  inline-size: 100%;
+  block-size: 4px;
+  border-radius: 999px;
+  background: rgba(159, 168, 232, 0.18);
+  overflow: hidden;
+  margin-block-start: 4px;
+}
+.progress-fill {
+  block-size: 100%;
+  inline-size: 0%;
+  background: linear-gradient(90deg, var(--gold), var(--emerald));
+  border-radius: 999px;
+}
+
+/* Control & Telemetry Rail */
+.rail {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.card-mini {
+  background: rgba(10, 14, 41, 0.82);
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.card-mini h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.05rem;
+  color: var(--cream);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.field label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 0.86rem;
+  color: var(--orbit);
+}
+.field output {
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  color: var(--gold);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+select {
+  font: 400 0.88rem/1.3 var(--font-body);
+  color: var(--cream);
+  background: var(--bg-deep);
+  border: 1px solid var(--rule-hi);
+  border-radius: 9px;
+  padding: 10px 11px;
+  min-block-size: 42px;
+  width: 100%;
+  cursor: pointer;
+}
+
+/* Brand-Consistent Native Range Slider (Modern Web Guidance) */
+input[type="range"] {
+  --slider-track-size: 0.45rem;
+  --slider-thumb-size: 1.25rem;
+  --slider-track-radius: 999px;
+  --slider-thumb-radius: 50%;
+  --slider-track-color: #2B3372;
+  --slider-fill-color: #E8BE54;
+  --slider-thumb-color: #F6ECD4;
+  --attr-min: 3;
+  --attr-max: 20;
+  --control-value: 20;
+  --slider-progress: calc((var(--control-value) - var(--attr-min)) / (var(--attr-max) - var(--attr-min)) * 100%);
+  appearance: none;
+  inline-size: 100%;
+  block-size: 2.25rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+input[type="range"]::-webkit-slider-runnable-track {
+  block-size: var(--slider-track-size);
+  border: 0;
+  border-radius: var(--slider-track-radius);
+  background: linear-gradient(to right, var(--slider-fill-color) var(--slider-progress), var(--slider-track-color) var(--slider-progress));
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  inline-size: var(--slider-thumb-size);
+  block-size: var(--slider-thumb-size);
+  margin-block-start: calc((var(--slider-track-size) - var(--slider-thumb-size)) / 2);
+  border: 2px solid var(--bg-void);
+  border-radius: var(--slider-thumb-radius);
+  background: var(--slider-thumb-color);
+  box-shadow: 0 0 0 2px rgba(232, 190, 84, 0.55);
+}
+input[type="range"]::-moz-range-track {
+  block-size: var(--slider-track-size);
+  border: 0;
+  border-radius: var(--slider-track-radius);
+  background: var(--slider-track-color);
+}
+input[type="range"]::-moz-range-progress {
+  block-size: var(--slider-track-size);
+  border-radius: var(--slider-track-radius);
+  background: var(--slider-fill-color);
+}
+input[type="range"]::-moz-range-thumb {
+  inline-size: var(--slider-thumb-size);
+  block-size: var(--slider-thumb-size);
+  border: 2px solid var(--bg-void);
+  border-radius: var(--slider-thumb-radius);
+  background: var(--slider-thumb-color);
+}
+
+.toggle-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-block-size: 38px;
+  font-size: 0.88rem;
+  color: var(--cream);
+  cursor: pointer;
+}
+.toggle-row input[type="checkbox"] {
+  inline-size: 19px;
+  block-size: 19px;
+  accent-color: var(--gold);
+  cursor: pointer;
+}
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+.kpi {
+  background: rgba(19, 24, 64, 0.9);
+  border: 1px solid var(--rule);
+  border-radius: 11px;
+  padding: 10px 11px;
+}
+.kpi-lbl {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--orbit);
+  line-height: 1.25;
+}
+.kpi-val {
+  display: block;
+  margin-block-start: 4px;
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--cream);
+}
+.kpi-val.good { color: var(--emerald); }
+.kpi-val.gold { color: var(--gold); }
+.kpi-val.bad { color: var(--ember); }
+
+.verdict-box {
+  border-radius: 11px;
+  padding: 11px 12px;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  border: 1px solid var(--rule);
+  background: rgba(13, 17, 48, 0.85);
+}
+.verdict-box > strong { display: block; margin-block-end: 3px; font-weight: 600; }
+.verdict-box.good { border-color: rgba(68, 215, 168, 0.45); background: var(--emerald-soft); }
+.verdict-box.good > strong { color: var(--emerald); }
+.verdict-box.bad { border-color: rgba(236, 134, 104, 0.45); background: var(--ember-soft); }
+.verdict-box.bad > strong { color: var(--ember); }
+
+/* Lower Sections */
+.section {
+  margin-block-start: 44px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.section-head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.section-head h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+  color: var(--cream);
+}
+.section-head p {
+  margin: 0;
+  color: var(--orbit);
+  max-width: 72ch;
+  font-size: 0.96rem;
+}
+
+.proof-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+@media (max-width: 820px) {
+  .proof-grid { grid-template-columns: 1fr; }
+}
+.proof-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.proof-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--gold);
+}
+.proof-card h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.08rem;
+}
+.eq {
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  color: var(--cream);
+  background: rgba(7, 10, 31, 0.72);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 10px 12px;
+  overflow-x: auto;
+  line-height: 1.5;
+}
+.proof-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--orbit);
+}
+
+/* Responsive Semantic Table (Modern Web Guidance) */
+.table-wrapper {
+  background: var(--bg-panel);
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  overflow: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+}
+table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+  font-size: 0.89rem;
+}
+caption {
+  text-align: left;
+  padding: 14px 16px 8px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+thead th {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  background: #171D4E;
+  color: var(--orbit);
+  font-weight: 500;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--rule-hi);
+  text-align: left;
+  white-space: nowrap;
+}
+tbody th, tbody td {
+  padding: 11px 14px;
+  border-bottom: 1px solid rgba(42, 49, 110, 0.65);
+  vertical-align: top;
+}
+tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+tbody th {
+  text-align: left;
+  font-weight: 500;
+  color: var(--cream);
+}
+.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+thead th.num { text-align: right; }
+tr.best th, tr.best td { color: var(--gold); background: rgba(232, 190, 84, 0.05); }
+
+@container (width < 600px) {
+  table, thead, tbody, tr, th, td { display: block; }
+  thead { display: none; }
+  tbody tr {
+    margin: 10px;
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    overflow: hidden;
+    background: rgba(7, 10, 31, 0.55);
+  }
+  tbody th {
+    background: #171D4E;
+    color: var(--gold);
+    border-bottom: 1px solid var(--rule);
+  }
+  tbody td {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    text-align: right;
+    white-space: normal;
+  }
+  tbody td::before {
+    content: attr(data-label);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--orbit);
+    text-align: left;
+    flex-shrink: 0;
+  }
+}
+
+/* Epistemic Ledger */
+.ledger {
+  margin: 0;
+  padding: 18px;
+  list-style: none;
+  background: var(--bg-panel);
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.ledger li {
+  display: grid;
+  grid-template-columns: 128px 1fr;
+  gap: 14px;
+  align-items: start;
+  font-size: 0.93rem;
+}
+@media (max-width: 600px) {
+  .ledger li { grid-template-columns: 1fr; gap: 6px; }
+}
+.pill {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-radius: 999px;
+  padding: 4px 10px;
+  text-align: center;
+  border: 1px solid var(--rule-hi);
+  color: var(--orbit);
+}
+.pill.gold { border-color: var(--gold); color: var(--gold); background: var(--gold-soft); }
+.pill.emerald { border-color: var(--emerald); color: var(--emerald); background: var(--emerald-soft); }
+.pill.ember { border-color: var(--ember); color: var(--ember); background: var(--ember-soft); }
+
+/* Share Box */
+.share-panel {
+  background: var(--bg-panel);
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.share-panel pre {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-family: var(--font-body);
+  font-size: 0.93rem;
+  line-height: 1.58;
+  color: var(--cream);
+  background: rgba(7, 10, 31, 0.55);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  padding: 16px;
+}
+.share-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+/* Verse Block */
+.wisdom {
+  margin: 44px 0 0;
+  padding: 28px 24px;
+  border-top: 1px solid var(--gold);
+  border-bottom: 1px solid var(--gold);
+  background: linear-gradient(90deg, rgba(232, 190, 84, 0.06), transparent 65%);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+@media (max-width: 720px) {
+  .wisdom { grid-template-columns: 1fr; }
+}
+.wisdom p { margin: 0; }
+.wisdom .en {
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  line-height: 1.65;
+  color: var(--cream);
+}
+.wisdom .tg {
+  font-family: var(--font-display);
+  font-size: 1.06rem;
+  line-height: 1.65;
+  color: var(--orbit);
+}
+.wisdom span { display: block; }
+
+footer {
+  margin-block-start: 36px;
+  font-size: 0.84rem;
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+}
+</style>
+</head>
+<body>
+<a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+<div class="wrap">
+  <header class="hero">
+    <span class="eyebrow">2026 Proof-Based Observatory &middot; Concentric Models, Cost &amp; Error Collapse</span>
+    <h1 id="main-content" tabindex="-1">Smallest model first: one step, checked</h1>
+    <p class="hero-sub">Every ring below is a real December 2026 model tier sized strictly by output-token price area (from <strong>$0.50/M</strong> at the golden center to <strong>$40/M</strong> at the outer ring &mdash; an <strong>80&times; spread</strong>). Watch monolithic reasoning shatter on long horizons while a small model spirals from the center through <strong>1,048,575 steps with zero errors</strong>.</p>
+  </header>
+
+  <main>
+    <section class="observatory-shell" id="observatoryShell" aria-labelledby="obs-heading">
+      <h2 id="obs-heading" class="visually-hidden">Interactive Concentric Observatory</h2>
+
+      <div class="cinema-bar">
+        <div class="scene-pills" role="group" aria-label="Cinema narrative scenes">
+          <button type="button" class="scene-btn active" data-scene="0">1 &middot; 80&times; Price Rings</button>
+          <button type="button" class="scene-btn" data-scene="1">2 &middot; 2026 One-Shot Wall</button>
+          <button type="button" class="scene-btn" data-scene="2">3 &middot; Checked Core Spiral</button>
+          <button type="button" class="scene-btn" data-scene="3">4 &middot; Live Sandbox</button>
+        </div>
+        <div class="transport">
+          <button type="button" class="btn-primary" id="playToggle">Pause Cinema</button>
+          <button type="button" class="btn-ghost" id="replayBtn">Replay 1 &rarr; 4</button>
+        </div>
+      </div>
+
+      <div class="stage-grid">
+        <div>
+          <div class="canvas-wrap">
+            <canvas id="orrery" width="1280" height="1280" role="img" aria-label="Concentric circle-inside-circle observatory comparing December 2026 model output token prices from 0.50 dollars at the center to 40 dollars on the outer ring, overlaid with monolithic long-horizon collapse walls and golden voted small-model step spirals."></canvas>
+          </div>
+          <div class="caption-strip" aria-live="polite">
+            <div class="caption-head">
+              <span id="sceneBadge">ACT 1 OF 4 &middot; DECEMBER 2026 PRICE GEOMETRY</span>
+              <span id="clockTag">00:00</span>
+            </div>
+            <p class="caption-text" id="sceneCaption">Each concentric ring's area equals its official December 2026 output price per million tokens. Claude Fable 5.2 and GPT-6.3 Astra ($40/M) enclose 80&times; the area of Claude Haiku 5.5 and GPT-6 Luna ($0.50/M) at the golden center.</p>
+            <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="cinemaProgress"></div></div>
+          </div>
+        </div>
+
+        <aside class="rail" aria-label="Simulation controls and live proof telemetry">
+          <div class="card-mini">
+            <h2>Live Proof Parameters</h2>
+
+            <div class="field">
+              <label for="disks">
+                <span>Task horizon (Towers of Hanoi)</span>
+                <output id="disksOut" for="disks">20 disks &middot; 1,048,575 moves</output>
+              </label>
+              <input type="range" id="disks" min="3" max="20" step="1" value="20" aria-valuetext="20 disks, 1,048,575 moves">
+            </div>
+
+            <div class="field">
+              <label for="model"><span>Measured small model (MAKER study)</span></label>
+              <select id="model">
+                <option value="mini" selected>gpt-4.1-mini &mdash; 0.22% error/step ($1.60/M out)</option>
+                <option value="oss">gpt-oss-20B &mdash; 3.58% error/step ($0.20/M out)</option>
+                <option value="o3">o3-mini (low) &mdash; 0.18% error/step ($4.40/M out)</option>
+                <option value="h45">haiku-4.5 &mdash; 18.39% error/step ($5.00/M out)</option>
+                <option value="nano">gpt-4.1-nano &mdash; 35.71% error/step ($0.40/M out)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="monolith"><span>Monolithic baseline wall (2025&ndash;2026)</span></label>
+              <select id="monolith">
+                <option value="255">Apple 2025 LRMs (3.7 / R1) &mdash; ~255 moves</option>
+                <option value="432">ICLR 2026 Claude-4 Sonnet &mdash; 432 steps</option>
+                <option value="2100" selected>ICLR 2026 GPT-5 Thinking &mdash; ~2,100 steps</option>
+              </select>
+            </div>
+
+            <label class="toggle-row" for="votes">
+              <input type="checkbox" id="votes" checked>
+              <span>First-to-ahead-by-<em>k</em> voting on every step</span>
+            </label>
+
+            <button type="button" class="btn-primary" id="runBurstBtn">Run Fresh Monte Carlo Pass</button>
+          </div>
+
+          <div class="card-mini">
+            <h2>Closed-Form Telemetry</h2>
+            <div class="kpis">
+              <div class="kpi">
+                <span class="kpi-lbl">Exact vote lead (k)</span>
+                <span class="kpi-val gold" id="oLead">3</span>
+              </div>
+              <div class="kpi">
+                <span class="kpi-lbl">Whole-task clean rate</span>
+                <span class="kpi-val good" id="oChance">98.9%</span>
+              </div>
+              <div class="kpi">
+                <span class="kpi-lbl">Expected calls/step</span>
+                <span class="kpi-val" id="oCallsStep">3.01</span>
+              </div>
+              <div class="kpi">
+                <span class="kpi-lbl">Unchecked clean rate</span>
+                <span class="kpi-val bad" id="oRawChance">&lt; 0.01%</span>
+              </div>
+              <div class="kpi">
+                <span class="kpi-lbl">Formula cost (study price)</span>
+                <span class="kpi-val gold" id="oCost">$2,718</span>
+              </div>
+              <div class="kpi">
+                <span class="kpi-lbl">At Dec 2026 $0.50/M core</span>
+                <span class="kpi-val good" id="oCost2026">$849</span>
+              </div>
+            </div>
+
+            <div class="verdict-box good" id="verdictBox" aria-live="polite">
+              <strong id="verdictTitle">Checked Core Clears 1,048,575 Steps</strong>
+              <span id="verdictText">At k = 3 votes per step, a 0.22% per-step error drops to 1.07 &times; 10<sup>&minus;8</sup>, sustaining 98.9% end-to-end reliability across 1M+ dependent steps while the monolithic baseline stalls near 2,100 steps.</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Closed-Form Mathematical Proof -->
+    <section class="section" aria-labelledby="h-proof">
+      <div class="section-head">
+        <h2 id="h-proof">Why the claim is mathematical, not a 2025 artifact</h2>
+        <p>Even as base models improved through 2026, compounding probability and the 80&times; price spread obey the same closed-form laws.</p>
+      </div>
+      <div class="proof-grid">
+        <article class="proof-card">
+          <span class="proof-tag">Proof 1 &middot; Exponential Collapse</span>
+          <h3>Unchecked steps decay as (1 &minus; q)<sup>S</sup></h3>
+          <div class="eq">P<sub>raw</sub>(S) = (1 &minus; q)<sup>S</sup><br>H<sub>50%</sub> = ln(0.5) / ln(1 &minus; q)</div>
+          <p>At a strong 99.78% per-step accuracy (<code>q = 0.22%</code>), half of all unchecked runs fail by step <strong>315</strong> and 99% fail by step <strong>2,091</strong>. Even at <code>q = 0.01%</code>, half fail by step 6,931 &mdash; nowhere near 1,048,575. ICLR 2026 (<code>arXiv:2509.09677</code>) proved <em>self-conditioning</em> makes real decay even worse when prior mistakes stay in context.</p>
+        </article>
+        <article class="proof-card">
+          <span class="proof-tag">Proof 2 &middot; Logarithmic Vote Lead</span>
+          <h3>Ahead-by-<em>k</em> voting scales as O(ln S)</h3>
+          <div class="eq">P<sub>step</sub>(k) = 1 / [1 + (q/p)<sup>k</sup>]<br>k<sub>min</sub> = &lceil; ln(t<sup>&minus;1/S</sup> &minus; 1) / ln(q/p) &rceil;</div>
+          <p>By Gambler's Ruin, each extra vote multiplies error odds by <code>q/p</code>. Scaling a task <strong>1,000&times;</strong> from 1,023 moves to <strong>1,048,575 moves</strong> only raises the required vote lead on <code>gpt-4.1-mini</code> from <strong>k = 2 to k = 3</strong> (3.01 calls/step), keeping full-run success above 98.8%.</p>
+        </article>
+        <article class="proof-card">
+          <span class="proof-tag">Proof 3 &middot; Dec 2026 80&times; Economics</span>
+          <h3>Small-core voting beats 80&times; frontier cost</h3>
+          <div class="eq">Frontier out (Dec 2026): $40.00 / 1M<br>Small core out (Dec 2026): $0.50 / 1M<br>Ratio = 80&times; &rArr; k = 3 vote &asymp; 3.8% cost</div>
+          <p>In December 2026, both Anthropic (<code>Fable 5.2</code> vs. <code>Haiku 5.5</code>) and OpenAI (<code>GPT-6.3 Astra</code> vs. <code>GPT-6 Luna</code>) price flagship output at <strong>80&times;</strong> their small models. Running 3 voted small-model calls per step still spends under <strong>4%</strong> of a single flagship pass per token.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2025-2026 Research Verification Table -->
+    <section class="section" aria-labelledby="h-2026">
+      <div class="section-head">
+        <h2 id="h-2026">2025&ndash;2026 peer-reviewed evidence &amp; live pricing ledger</h2>
+        <p>Every paper, venue, and price point below was verified as of 28 December 2026. None of the 2026 papers refuted MAKER; instead, they isolated <em>why</em> monolithic runs still fail and identified the exact open frontier.</p>
+      </div>
+      <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="cap-2026">
+        <table>
+          <caption id="cap-2026">Verified 2025&ndash;2026 long-horizon reliability studies and December 2026 API pricing</caption>
+          <thead>
+            <tr>
+              <th scope="col">Date &amp; Source</th>
+              <th scope="col">Benchmark / Scope</th>
+              <th scope="col">Verified Finding</th>
+              <th scope="col">Impact on Thesis</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Jun 2025 &middot; Shojaee et al. (Apple ML)<br><a href="https://arxiv.org/abs/2506.06941">arXiv:2506.06941</a></th>
+              <td data-label="Benchmark">Towers of Hanoi, monolithic LRM pass</td>
+              <td data-label="Finding">Reasoning models (Claude 3.7 Thinking, DeepSeek-R1) collapse past ~8 disks (~255 moves) when solving all at once.</td>
+              <td data-label="Impact">Baseline wall for unassisted monolithic passes.</td>
+            </tr>
+            <tr class="best">
+              <th scope="row">Nov 2025 &middot; Meyerson et al. (Cognizant / UT Austin)<br><a href="https://arxiv.org/abs/2511.09030">arXiv:2511.09030</a></th>
+              <td data-label="Benchmark">20-disk Hanoi (1,048,575 sequential steps)</td>
+              <td data-label="Finding">MAKER (<code>gpt-4.1-mini</code>, <code>k=3</code>, 750-token red-flag) finishes all 1,048,575 moves with <strong>0 errors</strong> (~$3.5K; <code>gpt-oss-20B</code> projected $1.7K).</td>
+              <td data-label="Impact">Direct empirical proof of zero-error million-step scaling via checked micro-steps.</td>
+            </tr>
+            <tr class="best">
+              <th scope="row">ICLR 2026 &middot; Sinha et al. (Cambridge &amp; Max Planck)<br><a href="https://arxiv.org/abs/2509.09677">arXiv:2509.09677</a></th>
+              <td data-label="Benchmark">Long-horizon execution with exact plans given</td>
+              <td data-label="Finding">Proves <strong>self-conditioning</strong>: prior errors in context accelerate collapse and <em>do not disappear with larger model size</em>. Single-turn caps: <strong>432 steps</strong> (Claude-4 Sonnet), <strong>~2,100 steps</strong> (GPT-5 Thinking).</td>
+              <td data-label="Impact"><strong>Confirms thesis in 2026:</strong> clearing history per atomic step breaks self-conditioning; scale alone does not.</td>
+            </tr>
+            <tr>
+              <th scope="row">Mar 2026 &middot; Pushkin &amp; Abb&eacute; (EPFL &amp; Apple ML)<br><a href="https://arxiv.org/abs/2603.06870">arXiv:2603.06870</a></th>
+              <td data-label="Benchmark">LEAD &mdash; Checkers Jumping &amp; Hanoi</td>
+              <td data-label="Finding">Errors cluster on rare hard choke-point steps. Pure memoryless atomic steps hit a <strong>no-recovery bottleneck</strong>; adding conditional short lookahead pushes <code>o4-mini</code> from <code>n=11</code> to <code>n=13</code>.</td>
+              <td data-label="Impact"><strong>Refines the frontier:</strong> decomposition still wins, and local lookahead + verification is the next engineering lever.</td>
+            </tr>
+            <tr class="best">
+              <th scope="row">Dec 2026 &middot; Official API Price Lists<br><a href="https://platform.claude.com/docs/en/about-claude/pricing">Anthropic</a> &middot; <a href="https://developers.openai.com/api/docs/pricing">OpenAI</a></th>
+              <td data-label="Benchmark">Standard list prices per 1M output tokens</td>
+              <td data-label="Finding">Flagships (<code>Claude Fable 5.2</code>, <code>GPT-6.3 Astra</code>) at <strong>$40/M</strong> vs. small tier (<code>Haiku 5.5</code>, <code>GPT-6 Luna</code>) at <strong>$0.50/M</strong> &mdash; exact <strong>80&times; spread</strong>.</td>
+              <td data-label="Impact"><strong>Confirms economics going into 2027:</strong> checked small-model voting remains an order of magnitude cheaper.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Original MAKER Study Model Table + 2026 Concentric Price Tiers -->
+    <section class="section" aria-labelledby="h-study">
+      <div class="section-head">
+        <h2 id="h-study">Measured MAKER study models (arXiv:2511.09030)</h2>
+        <p>The smallest model was not automatically the cheapest: the winner is the cheapest model whose single-step error stays well below 50% so voting converges fast.</p>
+      </div>
+      <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="cap-maker">
+        <table>
+          <caption id="cap-maker">Per-step error, required vote lead k, and projected 1,048,575-step cost from Meyerson et al.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Model</th>
+              <th scope="col" class="num">Wrong / step</th>
+              <th scope="col" class="num">Vote lead k</th>
+              <th scope="col" class="num">Calls / step</th>
+              <th scope="col" class="num">Projected 1M-step cost</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="best"><th scope="row">gpt-oss-20B</th><td class="num" data-label="Wrong / step">3.58%</td><td class="num" data-label="Vote lead k">6</td><td class="num" data-label="Calls / step">6.46</td><td class="num" data-label="Projected cost">$1.7K</td></tr>
+            <tr class="best"><th scope="row">gpt-4.1-mini (t=0.1) &mdash; Executed 0-error run</th><td class="num" data-label="Wrong / step">0.22%</td><td class="num" data-label="Vote lead k">3</td><td class="num" data-label="Calls / step">3.01</td><td class="num" data-label="Projected cost">$3.5K</td></tr>
+            <tr><th scope="row">o3-mini (low)</th><td class="num" data-label="Wrong / step">0.18%</td><td class="num" data-label="Vote lead k">3</td><td class="num" data-label="Calls / step">3.01</td><td class="num" data-label="Projected cost">$9.4K</td></tr>
+            <tr><th scope="row">deepseek-v3.1</th><td class="num" data-label="Wrong / step">5.69%</td><td class="num" data-label="Vote lead k">6</td><td class="num" data-label="Calls / step">6.77</td><td class="num" data-label="Projected cost">$14.6K</td></tr>
+            <tr><th scope="row">gpt-4.1-nano</th><td class="num" data-label="Wrong / step">35.71%</td><td class="num" data-label="Vote lead k">29</td><td class="num" data-label="Calls / step">101.47</td><td class="num" data-label="Projected cost">$41.9K</td></tr>
+            <tr><th scope="row">haiku-4.5</th><td class="num" data-label="Wrong / step">18.39%</td><td class="num" data-label="Vote lead k">12</td><td class="num" data-label="Calls / step">18.98</td><td class="num" data-label="Projected cost">$71.2K</td></tr>
+            <tr><th scope="row">llama-3.2-3B</th><td class="num" data-label="Wrong / step">100.00%</td><td class="num" data-label="Vote lead k">none</td><td class="num" data-label="Calls / step">&infin;</td><td class="num" data-label="Projected cost">cannot finish</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Epistemic Rigor Ledger -->
+    <section class="section" aria-labelledby="h-solid">
+      <div class="section-head">
+        <h2 id="h-solid">Epistemic ledger: how solid each claim is</h2>
+      </div>
+      <ul class="ledger">
+        <li><span class="pill gold">Measured 2025</span><span>20-disk Towers of Hanoi (1,048,575 moves) completed with zero errors by <code>gpt-4.1-mini</code> voting at <code>k=3</code> with 750-token red-flagging (<code>arXiv:2511.09030</code>). One formal benchmark, one full reported run.</span></li>
+        <li><span class="pill emerald">Verified ICLR 2026</span><span>Long-horizon self-conditioning causes monolithic execution to degrade even with exact plans given (<code>arXiv:2509.09677</code>): 432 single-turn steps on Claude-4 Sonnet and ~2,100 on GPT-5 Thinking. Scaling parameter count alone did not cure self-conditioning.</span></li>
+        <li><span class="pill emerald">Verified Mar 2026</span><span><code>LEAD</code> (EPFL &amp; Apple ML, <code>arXiv:2603.06870</code>) confirmed atomic decomposition improves stability, while exposing the <em>no-recovery bottleneck</em> on rare hard steps &mdash; resolved by conditional local lookahead.</span></li>
+        <li><span class="pill gold">Live Dec 2026</span><span>Official Anthropic and OpenAI output token prices still maintain an exact 80&times; ratio ($40/M flagships vs. $0.50/M small models). Per-step Hanoi error rates have not yet been published for Dec 2026 models, so the live calculator uses the study's measured error rates alongside optional Dec 2026 core pricing.</span></li>
+        <li><span class="pill ember">Open Frontier</span><span>Automatic decomposition of messy, real-world tasks &mdash; and deciding when deterministic code/verifiers should replace LLM voting &mdash; remains the hardest unsolved engineering problem.</span></li>
+      </ul>
+    </section>
+
+    <!-- Proof-Based Ready-to-Share Post -->
+    <section class="section" aria-labelledby="h-share">
+      <div class="section-head">
+        <h2 id="h-share">2026 proof-based LinkedIn post</h2>
+        <p>Includes verified 2025&ndash;2026 peer-reviewed citations, live December 2026 pricing proof, intellectual limits, and the live interactive link.</p>
+      </div>
+      <div class="share-panel">
+<pre id="postText">A small model, one step at a time &mdash; and why the proof still holds going into 2027.
+
+In late 2025, Meyerson et al. (Cognizant AI Lab &amp; UT Austin, arXiv:2511.09030) solved a 20-disk Towers of Hanoi: 1,048,575 dependent moves in a row with zero errors. They did not use the largest model. They used a small one (gpt-4.1-mini), isolated one move at a time, and ran ahead-by-k voting (k = 3) with red-flagging on every step.
+
+Does that thesis still hold after a full year of 2026 frontier models? Three independent proofs say yes:
+
+1. Compounding probability never negotiates. Even at 99.78% per-step accuracy (q = 0.22%), an unchecked run has a 50% failure horizon of just 315 steps and drops below 1% by step 2,091. With ahead-by-k voting, required votes grow only logarithmically &mdash; O(ln S) &mdash; so scaling 1,000x from 1,023 to 1,048,575 steps moves k from 2 to 3.
+
+2. ICLR 2026 proved model size alone doesn't fix long-horizon drift. Sinha et al. (Cambridge &amp; Max Planck, arXiv:2509.09677) showed models suffer from "self-conditioning" &mdash; earlier slips in context trigger cascading errors. Even with the exact plan given upfront, single-turn execution capped at 432 steps (Claude-4 Sonnet) and ~2,100 steps (GPT-5 Thinking) &mdash; 500x short of a million steps without step isolation.
+
+3. The 80x price spread is still intact in December 2026. Flagship output tokens (Claude Fable 5.2, GPT-6.3 Astra at $40/M) still cost 80x small models (Claude Haiku 5.5, GPT-6 Luna at $0.50/M). Three voted small-model calls per step still spend under 4% of a single frontier pass per token.
+
+Three honest limits, to be fair:
+- Where rules are purely deterministic, write code instead of voting with an LLM.
+- EPFL &amp; Apple ML (LEAD, arXiv:2603.06870, Mar 2026) showed memoryless atomic steps can hit a "no-recovery bottleneck" on rare choke-point steps unless paired with short local lookahead.
+- Automatically decomposing open-ended real-world tasks into verifiable atomic steps is still unsolved &mdash; and that is the engineering problem worth building on.
+
+What I take from it: the size and checkability of the step matter more than the size of the model. Any number can be built from one.
+
+Interactive concentric observatory (models, 80x price rings, and live 1M-step simulation):
+https://mithridatemelik.github.io/smallest-model-first/
+
+Only in wonder did the smallest number, one, come into view,
+yet no number was ever built without the one in view.
+You alone are one, and we are the other numbers;
+only You know where You go, from one to the next.
+
+Juz bo hayrat kamtarin shumor, yak, naomad peshi nazar,
+Lekin adade sokhta nashud be yak dar nazar.
+Tanho tu yaki va mo shumori digarem,
+Faqat tu doni, ki kujo ravi az yak to digar.
+
+Sources: Meyerson et al. (arXiv:2511.09030), Shojaee et al. (arXiv:2506.06941), Sinha et al. (ICLR 2026, arXiv:2509.09677), Pushkin &amp; Abb&eacute; (arXiv:2603.06870).</pre>
+        <div class="share-actions">
+          <button type="button" class="btn-primary" id="copyBtn">Copy 2026 Post Text</button>
+          <a class="btn-ghost" href="social-card-1200x1200.png" download="smallest-model-first-2026-card.png" style="text-decoration:none;display:inline-flex;align-items:center;">Download 1200&times;1200 LinkedIn Visual</a>
+        </div>
+      </div>
+    </section>
+
+    <blockquote class="wisdom" aria-label="Closing poem in English and Latinized Tajik">
+      <p class="en">
+        <span>Only in wonder did the smallest number, one, come into view,</span>
+        <span>yet no number was ever built without the one in view.</span>
+        <span>You alone are one, and we are the other numbers;</span>
+        <span>only You know where You go, from one to the next.</span>
+      </p>
+      <p class="tg" lang="tg-Latn">
+        <span>Juz bo hayrat kamtarin shumor, yak, naomad peshi nazar,</span>
+        <span>Lekin adade sokhta nashud be yak dar nazar.</span>
+        <span>Tanho tu yaki va mo shumori digarem,</span>
+        <span>Faqat tu doni, ki kujo ravi az yak to digar.</span>
+      </p>
+    </blockquote>
+  </main>
+
+  <footer>
+    <span>Built for independent verification &middot; Open Python proofs included in repository</span>
+    <span>Data verified 28 December 2026 &middot; <a href="https://github.com/mithridatemelik/smallest-model-first">GitHub Source</a></span>
+  </footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  // Measured MAKER study models (arXiv:2511.09030)
+  const MODELS = {
+    mini: { name: "gpt-4.1-mini", q: 0.0022, price: 1.6, tok: 538 },
+    oss:  { name: "gpt-oss-20B",  q: 0.0358, price: 0.2, tok: 1104 },
+    o3:   { name: "o3-mini (low)", q: 0.0018, price: 4.4, tok: 535 },
+    h45:  { name: "haiku-4.5",    q: 0.1839, price: 5.0, tok: 588 },
+    nano: { name: "gpt-4.1-nano", q: 0.3571, price: 0.4, tok: 842 }
+  };
+
+  // Concentric rings: radius proportional to sqrt(price / 40) so CIRCLE AREA === OUTPUT PRICE!
+  const RINGS = [
+    { id: "frontier", label: "Fable 5.2 / GPT-6.3 Astra", price: 40.00, mult: "80x",  rFrac: Math.sqrt(40.00 / 40.0), stroke: "#EC8668", fill: "rgba(236,134,104,0.045)", angleDeg: -56 },
+    { id: "opus",     label: "Claude Opus 5.6",           price: 20.00, mult: "40x",  rFrac: Math.sqrt(20.00 / 40.0), stroke: "#9FA8E8", fill: "rgba(159,168,232,0.035)", angleDeg: -36 },
+    { id: "sonnet",   label: "Sonnet 5.6 / GPT-6.2 Sol",  price: 10.00, mult: "20x",  rFrac: Math.sqrt(10.00 / 40.0), stroke: "#7B88D8", fill: "rgba(123,136,216,0.045)", angleDeg: -16 },
+    { id: "terra",    label: "GPT-6.1 Terra / 5.4 mini",  price: 5.00,  mult: "10x",  rFrac: Math.sqrt(5.00 / 40.0),  stroke: "#65B7D9", fill: "rgba(101,183,217,0.055)", angleDeg: 18 },
+    { id: "nano",     label: "GPT-5.4 nano / 4.1-mini",   price: 1.25,  mult: "2.5x", rFrac: Math.sqrt(1.25 / 40.0),  stroke: "#44D7A8", fill: "rgba(68,215,168,0.08)",   angleDeg: 42 },
+    { id: "core",     label: "Haiku 5.5 / GPT-6 Luna",    price: 0.50,  mult: "1x",   rFrac: Math.sqrt(0.50 / 40.0),  stroke: "#E8BE54", fill: "rgba(232,190,84,0.22)",   angleDeg: 145 }
+  ];
+
+  const SCENES = [
+    {
+      badge: "ACT 1 OF 4 \u00B7 DECEMBER 2026 PRICE GEOMETRY",
+      dur: 6.0,
+      caption: "Each concentric ring's area equals its official December 2026 output price per million tokens. Claude Fable 5.2 and GPT-6.3 Astra ($40/M) enclose 80\u00D7 the area of Claude Haiku 5.5 and GPT-6 Luna ($0.50/M) at the golden center."
+    },
+    {
+      badge: "ACT 2 OF 4 \u00B7 MONOLITHIC SELF-CONDITIONING WALL (2025\u20132026)",
+      dur: 6.5,
+      caption: "An unchecked monolithic run tries to hold the whole horizon at once. ICLR 2026 (arXiv:2509.09677) proved self-conditioning caps single-turn execution at 432 steps (Claude-4 Sonnet) to ~2,100 steps (GPT-5 Thinking) \u2014 shattering inside the inner rings."
+    },
+    {
+      badge: "ACT 3 OF 4 \u00B7 THE GOLDEN CORE SPIRAL (FIRST-TO-AHEAD-BY-k)",
+      dur: 7.5,
+      caption: "From the 1\u00D7 golden core ('1'), each atomic step is isolated and put to a k-lead vote. Stray ember errors are red-flagged before escaping, letting 1,048,575 checked steps fill the entire observatory cleanly at a fraction of frontier cost."
+    },
+    {
+      badge: "ACT 4 OF 4 \u00B7 INTERACTIVE PROOF SANDBOX",
+      dur: 9.0,
+      caption: "Adjust disks (3\u201320), switch models, toggle k-lead voting on/off, or change the 2026 monolithic reference wall. Every ring, star, vote pulse, and dollar figure updates from the exact closed-form Gambler's Ruin equations."
+    }
+  ];
+
+  const $ = (id) => document.getElementById(id);
+  const canvas = $("orrery");
+  const ctx = canvas.getContext("2d");
+  const shell = $("observatoryShell");
+  const disksEl = $("disks");
+  const modelEl = $("model");
+  const monolithEl = $("monolith");
+  const votesEl = $("votes");
+  const playToggle = $("playToggle");
+  const replayBtn = $("replayBtn");
+  const runBurstBtn = $("runBurstBtn");
+  const sceneBtns = Array.from(document.querySelectorAll(".scene-btn"));
+
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  // Precompute golden-angle phyllotaxis dots representing S moves
+  const N_STARS = 1100;
+  const GOLDEN_ANGLE = 2.399963229728653;
+  const stars = [];
+  for (let i = 0; i < N_STARS; i++) {
+    const f = (i + 0.5) / N_STARS;
+    stars.push({ f, rUnit: Math.sqrt(f), angle: i * GOLDEN_ANGLE });
+  }
+
+  let playing = !reducedMotion.matches;
+  let offscreenPaused = false;
+  let activeScene = reducedMotion.matches ? 3 : 0;
+  let sceneElapsed = reducedMotion.matches ? SCENES[3].dur : 0;
+  let totalClock = 0;
+  let lastTs = 0;
+  let rafId = 0;
+  let burstProgress = 1;
+  let sampledFailFrac = 2; // >1 means clean run
+  let lastResult = null;
+
+  function fmtInt(n) { return Math.round(n).toLocaleString("en-US"); }
+  function fmtPct(x) {
+    if (x >= 0.9995) return "> 99.9%";
+    if (x < 0.0001) return "< 0.01%";
+    if (x < 0.01) return (x * 100).toFixed(2) + "%";
+    return (x * 100).toFixed(1) + "%";
+  }
+  function fmtMoney(x) {
+    if (x < 0.01) return "< $0.01";
+    if (x < 100) return "$" + x.toFixed(2);
+    return "$" + fmtInt(x);
+  }
+
+  function syncSliderCSS() {
+    disksEl.style.setProperty("--attr-min", disksEl.min || "3");
+    disksEl.style.setProperty("--attr-max", disksEl.max || "20");
+    disksEl.style.setProperty("--control-value", disksEl.value);
+    const d = Number(disksEl.value);
+    const s = Math.pow(2, d) - 1;
+    disksEl.setAttribute("aria-valuetext", `${d} disks, ${fmtInt(s)} moves`);
+  }
+
+  function computeExact() {
+    const d = Number(disksEl.value);
+    const S = Math.pow(2, d) - 1;
+    const m = MODELS[modelEl.value] || MODELS.mini;
+    const wall = Number(monolithEl.value) || 2100;
+    const q = m.q;
+    const p = 1 - q;
+    const r = q / p;
+
+    let k = 1;
+    if (votesEl.checked) {
+      const rhs = Math.pow(0.95, -1 / S) - 1;
+      k = Math.max(1, Math.ceil(Math.log(rhs) / Math.log(r)));
+      while (k < 4000 && S * Math.log(1 / (1 + Math.pow(r, k))) < Math.log(0.95)) k++;
+    }
+    const rk = Math.pow(r, k);
+    const pStep = 1 / (1 + rk);
+    const pFull = Math.exp(S * Math.log(pStep));
+    const pRaw = Math.exp(S * Math.log(p));
+    const callsPerStep = votesEl.checked ? (k / (p - q)) * ((1 - rk) / (1 + rk)) : 1;
+    const totalCalls = S * callsPerStep;
+    const costStudy = totalCalls * m.tok * m.price / 1e6;
+    const cost2026Core = totalCalls * m.tok * 0.50 / 1e6;
+    const wallFrac = S <= wall ? 2 : Math.max(0.015, wall / S);
+    const stepErr = 1 - pStep;
+
+    return { d, S, m, wall, wallFrac, k, pStep, stepErr, pFull, pRaw, callsPerStep, totalCalls, costStudy, cost2026Core };
+  }
+
+  function sampleStopFrac(res, randomized) {
+    if (res.pFull >= 0.999999) return 2;
+    const u = randomized ? Math.random() : 0.5;
+    const failed = randomized ? (Math.random() > res.pFull) : (res.pFull < 0.5);
+    if (!failed) return 2;
+    if (res.pFull <= 1e-12) return 0.008;
+    return Math.min(0.96, Math.max(0.012, Math.log(1 - u * (1 - res.pFull)) / Math.log(res.pFull)));
+  }
+
+  function updateHUD(res, stopFrac) {
+    lastResult = res;
+    $("disksOut").textContent = `${res.d} disks \u00B7 ${fmtInt(res.S)} moves`;
+    $("oLead").textContent = votesEl.checked ? `k = ${res.k}` : "off (k=1)";
+    $("oChance").textContent = fmtPct(res.pFull);
+    $("oChance").className = "kpi-val " + (res.pFull >= 0.9 ? "good" : res.pFull >= 0.5 ? "gold" : "bad");
+    $("oCallsStep").textContent = res.callsPerStep.toFixed(2) + "x";
+    $("oRawChance").textContent = fmtPct(res.pRaw);
+    $("oRawChance").className = "kpi-val " + (res.pRaw >= 0.9 ? "good" : "bad");
+    $("oCost").textContent = fmtMoney(res.costStudy);
+    $("oCost2026").textContent = fmtMoney(res.cost2026Core);
+
+    const vbox = $("verdictBox");
+    const clean = stopFrac > 1;
+    vbox.className = "verdict-box " + (clean ? "good" : "bad");
+    if (clean) {
+      $("verdictTitle").textContent = `Checked Core Clears ${fmtInt(res.S)} Steps`;
+      $("verdictText").innerHTML = votesEl.checked
+        ? `At <strong>k = ${res.k}</strong> votes/step, <code>${res.m.name}</code> cuts per-step error from ${(res.m.q * 100).toFixed(2)}% to <strong>${res.stepErr.toExponential(2)}</strong> (${fmtPct(res.pFull)} full-run clean). Monolithic reference ${res.S <= res.wall ? "also fits inside this small horizon" : "stalls near step " + fmtInt(res.wall)}.`
+        : `Horizon (${fmtInt(res.S)} steps) is short enough that even unchecked steps stay mostly clean (${fmtPct(res.pFull)}). Slide past 10 disks to see unchecked decay.`;
+    } else {
+      const failMove = Math.max(1, Math.round(stopFrac * res.S));
+      $("verdictTitle").textContent = `Unchecked Error Breaks Run Near Move ${fmtInt(failMove)}`;
+      $("verdictText").innerHTML = `Without ahead-by-k voting, a ${(res.m.q * 100).toFixed(2)}% per-step error compounds across ${fmtInt(res.S)} moves (clean probability <strong>${fmtPct(res.pFull)}</strong>). Re-enable voting to restore &ge; 95% survival.`;
+    }
+  }
+
+  function updateSceneUI() {
+    sceneBtns.forEach((btn, idx) => btn.classList.toggle("active", idx === activeScene));
+    $("sceneBadge").textContent = SCENES[activeScene].badge;
+    $("sceneCaption").textContent = SCENES[activeScene].caption;
+    playToggle.textContent = playing ? "Pause Cinema" : "Play Cinema";
+  }
+
+  function setScene(idx, startPlaying) {
+    activeScene = Math.max(0, Math.min(SCENES.length - 1, idx));
+    sceneElapsed = 0;
+    if (typeof startPlaying === "boolean") playing = startPlaying;
+    if (activeScene === 3) burstProgress = reducedMotion.matches ? 1 : 0;
+    updateSceneUI();
+    drawFrame(performance.now());
+  }
+
+  function easeOutCubic(x) { return 1 - Math.pow(1 - Math.max(0, Math.min(1, x)), 3); }
+
+  function drawFrame(now) {
+    const res = lastResult || computeExact();
+    const W = canvas.width;
+    const H = canvas.height;
+    const cx = W * 0.5;
+    const cy = H * 0.505;
+    const maxR = W * 0.375; // Leaves clean margin for outer radial annotations!
+
+    ctx.clearRect(0, 0, W, H);
+
+    // 1. Subtle celestial background & astrolabe meridians (inspired by 4-first-wheel-page)
+    const bgGrad = ctx.createRadialGradient(cx, cy, maxR * 0.04, cx, cy, maxR * 1.32);
+    bgGrad.addColorStop(0, "rgba(232, 190, 84, 0.13)");
+    bgGrad.addColorStop(0.32, "rgba(27, 35, 96, 0.36)");
+    bgGrad.addColorStop(1, "rgba(7, 10, 31, 0)");
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, W, H);
+
+    const rotSlow = reducedMotion.matches ? 0 : totalClock * 0.045;
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(rotSlow);
+    ctx.strokeStyle = "rgba(232, 190, 84, 0.10)";
+    ctx.lineWidth = 1.2;
+    for (let i = 0; i < 24; i++) {
+      const a = (i * Math.PI) / 12;
+      ctx.beginPath();
+      ctx.moveTo(Math.cos(a) * (maxR * 0.14), Math.sin(a) * (maxR * 0.14));
+      ctx.lineTo(Math.cos(a) * (maxR * 1.07), Math.sin(a) * (maxR * 1.07));
+      ctx.stroke();
+    }
+    // Outer precision degree ticks
+    ctx.strokeStyle = "rgba(159, 168, 232, 0.22)";
+    for (let i = 0; i < 72; i++) {
+      const a = (i * Math.PI) / 36;
+      const inner = i % 6 === 0 ? maxR * 1.02 : maxR * 1.045;
+      ctx.beginPath();
+      ctx.moveTo(Math.cos(a) * inner, Math.sin(a) * inner);
+      ctx.lineTo(Math.cos(a) * (maxR * 1.07), Math.sin(a) * (maxR * 1.07));
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // Determine normalized scene progress pS in [0, 1]
+    const pS = Math.min(1, sceneElapsed / SCENES[activeScene].dur);
+
+    // 2. Concentric Model-Price Rings (Area === Official Dec 2026 Output $/1M tokens)
+    const ringReveal = activeScene === 0 ? easeOutCubic(Math.min(1, pS * 1.35)) : 1;
+    for (let i = 0; i < RINGS.length; i++) {
+      const ring = RINGS[i];
+      const stagger = activeScene === 0
+        ? Math.max(0, Math.min(1, (ringReveal - (RINGS.length - 1 - i) * 0.09) / 0.45))
+        : 1;
+      if (stagger <= 0.01) continue;
+      const rad = maxR * ring.rFrac * (0.85 + 0.15 * stagger);
+
+      ctx.save();
+      ctx.globalAlpha = stagger;
+      ctx.beginPath();
+      ctx.arc(cx, cy, rad, 0, Math.PI * 2);
+      ctx.fillStyle = ring.fill;
+      ctx.fill();
+
+      ctx.lineWidth = ring.id === "core" ? 3.2 : ring.id === "frontier" ? 2.6 : 1.7;
+      ctx.strokeStyle = ring.stroke;
+      if (ring.id === "opus" || ring.id === "terra") ctx.setLineDash([7, 6]);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.restore();
+    }
+
+    // 3. Scene-Specific Simulation Layers INSIDE the SAME Concentric Observatory!
+    // Layer A: Monolithic one-shot ember wave & fracture wall (Scenes 1, 2, 3)
+    const showMonolith = activeScene >= 1;
+    if (showMonolith) {
+      const monoP = activeScene === 1 ? easeOutCubic(Math.min(1, pS * 1.25)) : 1;
+      // Map monolithic survival fraction visually on log-radius scale so 255 / 432 / 2100 vs 1,048,575 is honest & clear
+      const logWall = res.S <= res.wall
+        ? 1.0
+        : Math.max(0.18, Math.min(0.84, Math.log10(Math.max(10, res.wall)) / Math.log10(Math.max(10, res.S))));
+      const wallR = maxR * (0.14 + 0.84 * logWall);
+      const currentR = maxR * 0.12 + (wallR - maxR * 0.12) * monoP;
+
+      if (res.S > res.wall) {
+        // Fracture arc & ember warning band on left hemisphere
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cx, cy, currentR, Math.PI * 0.62, Math.PI * 1.38);
+        ctx.strokeStyle = activeScene === 1 ? "rgba(236, 134, 104, 0.95)" : "rgba(236, 134, 104, 0.55)";
+        ctx.lineWidth = activeScene === 1 ? 5.5 : 3.0;
+        ctx.setLineDash([12, 8]);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Fracture spark burst when wave hits the self-conditioning wall
+        if (monoP > 0.82) {
+          const pulse = 0.55 + 0.45 * Math.sin(totalClock * 4.2);
+          ctx.fillStyle = `rgba(236, 134, 104, ${activeScene === 1 ? 0.9 * pulse : 0.45})`;
+          for (let j = 0; j < 14; j++) {
+            const ang = Math.PI * (0.68 + (j / 13) * 0.64);
+            const jitter = (j % 2 === 0 ? 1 : -1) * 8;
+            ctx.beginPath();
+            ctx.arc(cx + Math.cos(ang) * (wallR + jitter), cy + Math.sin(ang) * (wallR + jitter), activeScene === 1 ? 4.8 : 3.1, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          // Clean pill callout on upper-left margin pointing to the fracture arc (zero star overlap)
+          const arcAng = Math.PI * 1.18;
+          const ax = cx + Math.cos(arcAng) * wallR;
+          const ay = cy + Math.sin(arcAng) * wallR;
+          const bx = 26, by = 186, bw = 296, bh = 74;
+          ctx.strokeStyle = "rgba(236, 134, 104, 0.8)";
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.moveTo(ax, ay);
+          ctx.lineTo(bx + bw, by + bh * 0.55);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(ax, ay, 5, 0, Math.PI * 2);
+          ctx.fillStyle = "#EC8668";
+          ctx.fill();
+
+          ctx.fillStyle = "rgba(7, 10, 31, 0.92)";
+          ctx.strokeStyle = "rgba(236, 134, 104, 0.78)";
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.roundRect(bx, by, bw, bh, 12);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.textAlign = "left";
+          ctx.font = '600 17px "IBM Plex Mono", monospace';
+          ctx.fillStyle = "#EC8668";
+          ctx.fillText("ONE-SHOT WALL", bx + 14, by + 28);
+          ctx.font = '500 15px "IBM Plex Mono", monospace';
+          ctx.fillStyle = "#F6ECD4";
+          ctx.fillText(`~${fmtInt(res.wall)} / ${fmtInt(res.S)} steps`, bx + 14, by + 54);
+        }
+        ctx.restore();
+      }
+    }
+
+    // Layer B: Golden Core Phyllotaxis Spiral (Checked Small-Model Steps) in Scenes 2 & 3
+    if (activeScene >= 2) {
+      const spiralT = activeScene === 2
+        ? easeOutCubic(Math.min(1, pS * 1.15))
+        : easeOutCubic(burstProgress);
+      const stopR = activeScene === 2 ? 2 : sampledFailFrac;
+      const innerStart = maxR * 0.135;
+      const span = maxR * 0.855;
+
+      // Active k-lead voting pulse rings around the golden core while running
+      if (votesEl.checked && (spiralT < 0.99 || activeScene === 2)) {
+        const wave = (totalClock * 0.85) % 1;
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cx, cy, maxR * (0.11 + 0.16 * wave), 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(68, 215, 168, ${(1 - wave) * 0.72})`;
+        ctx.lineWidth = 2.6;
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      for (let i = 0; i < N_STARS; i++) {
+        const st = stars[i];
+        if (st.f > spiralT) break;
+        const dist = innerStart + st.rUnit * span;
+        const a = st.angle + rotSlow * 0.45;
+        const x = cx + Math.cos(a) * dist;
+        const y = cy + Math.sin(a) * dist;
+
+        let color;
+        let radius = 3.5;
+        if (st.f < stopR) {
+          // Checked clean step! Gold near core, luminous emerald-gold toward 1M horizon
+          color = st.f > spiralT - 0.035 && spiralT < 0.995
+            ? "#FFFFFF"
+            : (votesEl.checked ? (i % 7 === 0 ? "#44D7A8" : "#E8BE54") : "#E8BE54");
+          if (st.f > spiralT - 0.035 && spiralT < 0.995) radius = 5.2;
+        } else if (st.f < stopR + 0.032) {
+          color = "#EC8668";
+          radius = 5.0;
+        } else {
+          color = "rgba(124, 134, 198, 0.16)";
+          radius = 2.5;
+        }
+
+        ctx.beginPath();
+        ctx.arc(x, y, radius, 0, Math.PI * 2);
+        ctx.fillStyle = color;
+        ctx.fill();
+      }
+    }
+
+    // 4. The Golden Core ("THE ONE" — 1x Price = $0.50/M) with vertical stroke from 4-first-wheel-page
+    const coreR = maxR * RINGS[RINGS.length - 1].rFrac;
+    ctx.save();
+    const coreGlow = ctx.createRadialGradient(cx, cy, coreR * 0.2, cx, cy, coreR * 1.9);
+    coreGlow.addColorStop(0, "rgba(232, 190, 84, 0.55)");
+    coreGlow.addColorStop(1, "rgba(232, 190, 84, 0)");
+    ctx.fillStyle = coreGlow;
+    ctx.beginPath();
+    ctx.arc(cx, cy, coreR * 1.9, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.arc(cx, cy, coreR, 0, Math.PI * 2);
+    ctx.fillStyle = "#E8BE54";
+    ctx.fill();
+
+    // Minimalist "1" stroke in center (matching the Tajik wheel poster)
+    ctx.fillStyle = "#0D1130";
+    const sw = Math.max(7, coreR * 0.18);
+    const sh = coreR * 1.05;
+    ctx.beginPath();
+    ctx.roundRect(cx - sw / 2, cy - sh / 2, sw, sh, sw / 2);
+    ctx.fill();
+    ctx.restore();
+
+    // 5. Crisp Non-Overlapping Concentric Ring Callout Labels (Models + Dec 2026 Price + Multiplier!)
+    const callouts = [
+      { ringIdx: 0, tx: W - 26, ty: 88,  align: "right", color: "#EC8668", sub: "$40/M out \u00B7 80\u00D7 area" },
+      { ringIdx: 1, tx: W - 26, ty: 162, align: "right", color: "#9FA8E8", sub: "$20/M out \u00B7 40\u00D7 area" },
+      { ringIdx: 2, tx: W - 26, ty: 236, align: "right", color: "#9FA8E8", sub: "$10/M out \u00B7 20\u00D7 area" },
+      { ringIdx: 3, tx: W - 26, ty: H - 192, align: "right", color: "#65B7D9", sub: "$5.00/M out \u00B7 10\u00D7 area" },
+      { ringIdx: 4, tx: W - 26, ty: H - 116, align: "right", color: "#44D7A8", sub: "$1.25/M out \u00B7 2.5\u00D7 area" },
+      { ringIdx: 5, tx: 26,     ty: H - 112, align: "left",  color: "#E8BE54", sub: "$0.50/M out \u00B7 1\u00D7 CORE" }
+    ];
+
+    ctx.save();
+    for (const c of callouts) {
+      const ring = RINGS[c.ringIdx];
+      const rad = maxR * ring.rFrac;
+      const radAngle = (ring.angleDeg * Math.PI) / 180;
+      const ax = cx + Math.cos(radAngle) * rad;
+      const ay = cy + Math.sin(radAngle) * rad;
+      const elbowX = c.align === "right" ? c.tx - 245 : c.tx + 245;
+
+      // Leader line
+      ctx.strokeStyle = c.color;
+      ctx.globalAlpha = 0.58;
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(ax, ay);
+      ctx.lineTo(elbowX, c.ty);
+      ctx.lineTo(c.align === "right" ? c.tx - 4 : c.tx + 4, c.ty);
+      ctx.stroke();
+
+      // Anchor dot on ring circumference
+      ctx.globalAlpha = 1;
+      ctx.beginPath();
+      ctx.arc(ax, ay, 4.6, 0, Math.PI * 2);
+      ctx.fillStyle = c.color;
+      ctx.fill();
+
+      // Label text
+      ctx.textAlign = c.align;
+      ctx.font = '600 20px "IBM Plex Sans", sans-serif';
+      ctx.fillStyle = "#F6ECD4";
+      ctx.fillText(ring.label, c.tx, c.ty - 9);
+      ctx.font = '500 17px "IBM Plex Mono", monospace';
+      ctx.fillStyle = c.color;
+      ctx.fillText(c.sub, c.tx, c.ty + 17);
+    }
+    ctx.restore();
+
+    // 6. Top-Left Observatory HUD Stamp (Live Run Status + Proof Equation)
+    ctx.save();
+    ctx.textAlign = "left";
+    ctx.font = '600 22px "Noto Serif", Georgia, serif';
+    ctx.fillStyle = "#F6ECD4";
+    ctx.fillText(`${fmtInt(res.S)} steps`, 28, 50);
+    ctx.font = '500 17px "IBM Plex Mono", monospace';
+    ctx.fillStyle = votesEl.checked ? "#44D7A8" : "#EC8668";
+    ctx.fillText(
+      votesEl.checked
+        ? `k=${res.k} voting \u00B7 ${fmtPct(res.pFull)} clean`
+        : `voting OFF \u00B7 ${fmtPct(res.pFull)} clean`,
+      28, 78
+    );
+    ctx.fillStyle = "#9FA8E8";
+    ctx.fillText(`Study: ${fmtMoney(res.costStudy)} | Core $0.50: ${fmtMoney(res.cost2026Core)}`, 28, 104);
+    ctx.restore();
+
+    // Update cinema bar clock & progress
+    const totalDur = SCENES.reduce((acc, s) => acc + s.dur, 0);
+    let priorDur = 0;
+    for (let i = 0; i < activeScene; i++) priorDur += SCENES[i].dur;
+    const elapsedTotal = Math.min(totalDur, priorDur + sceneElapsed);
+    const pctBar = (elapsedTotal / totalDur) * 100;
+    $("cinemaProgress").style.width = pctBar.toFixed(1) + "%";
+    const sec = Math.floor(elapsedTotal);
+    $("clockTag").textContent = `00:${String(sec).padStart(2, "0")} / 00:${String(Math.round(totalDur)).padStart(2, "0")}`;
+  }
+
+  function tick(ts) {
+    if (!lastTs) lastTs = ts;
+    const dt = Math.min(0.06, (ts - lastTs) / 1000);
+    lastTs = ts;
+
+    if (playing && !offscreenPaused) {
+      totalClock += dt;
+      if (activeScene < 3) {
+        sceneElapsed += dt;
+        if (sceneElapsed >= SCENES[activeScene].dur) {
+          activeScene++;
+          sceneElapsed = 0;
+          if (activeScene === 3) burstProgress = 0;
+          updateSceneUI();
+        }
+      } else {
+        sceneElapsed = Math.min(SCENES[3].dur, sceneElapsed + dt);
+        if (burstProgress < 1) {
+          burstProgress = Math.min(1, burstProgress + dt / 2.4);
+        }
+      }
+      drawFrame(ts);
+      rafId = requestAnimationFrame(tick);
+    } else {
+      rafId = 0;
+    }
+  }
+
+  function ensureLoop() {
+    if (!rafId && playing && !offscreenPaused) {
+      lastTs = 0;
+      rafId = requestAnimationFrame(tick);
+    }
+  }
+
+  function stopLoop() {
+    if (rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = 0;
+    }
+  }
+
+  // Modern Web Guidance: pause heavy canvas work when off-screen
+  if ("contentVisibility" in document.documentElement.style) {
+    shell.addEventListener("contentvisibilityautostatechange", (ev) => {
+      offscreenPaused = Boolean(ev.skipped);
+      if (offscreenPaused) stopLoop();
+      else ensureLoop();
+    });
+  } else if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver((entries) => {
+      offscreenPaused = !entries[0].isIntersecting;
+      if (offscreenPaused) stopLoop();
+      else ensureLoop();
+    }, { rootMargin: "180px" });
+    io.observe(shell);
+  }
+
+  function recalc(randomized) {
+    syncSliderCSS();
+    const res = computeExact();
+    sampledFailFrac = sampleStopFrac(res, randomized);
+    updateHUD(res, sampledFailFrac);
+    if (randomized) {
+      activeScene = 3;
+      burstProgress = reducedMotion.matches ? 1 : 0;
+      sceneElapsed = SCENES[3].dur * 0.5;
+      if (!reducedMotion.matches) playing = true;
+      updateSceneUI();
+      ensureLoop();
+    }
+    drawFrame(performance.now());
+  }
+
+  disksEl.addEventListener("input", () => recalc(false));
+  modelEl.addEventListener("change", () => recalc(false));
+  monolithEl.addEventListener("change", () => recalc(false));
+  votesEl.addEventListener("change", () => recalc(false));
+
+  runBurstBtn.addEventListener("click", () => recalc(true));
+
+  sceneBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const idx = Number(btn.dataset.scene);
+      setScene(idx, !reducedMotion.matches);
+      ensureLoop();
+    });
+  });
+
+  playToggle.addEventListener("click", () => {
+    playing = !playing;
+    updateSceneUI();
+    if (playing) ensureLoop();
+    else stopLoop();
+  });
+
+  replayBtn.addEventListener("click", () => {
+    totalClock = 0;
+    setScene(0, true);
+    ensureLoop();
+  });
+
+  $("copyBtn").addEventListener("click", function () {
+    const btn = this;
+    const text = $("postText").textContent;
+    const done = (ok) => {
+      btn.textContent = ok ? "Copied to Clipboard" : "Select & Copy Above";
+      setTimeout(() => { btn.textContent = "Copy 2026 Post Text"; }, 2600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => done(true), () => done(false));
+    } else {
+      done(false);
+    }
+  });
+
+  // Boot
+  syncSliderCSS();
+  const initRes = computeExact();
+  sampledFailFrac = sampleStopFrac(initRes, false);
+  updateHUD(initRes, sampledFailFrac);
+  updateSceneUI();
+  drawFrame(performance.now());
+  ensureLoop();
+})();
+</script>
+</body>
+</html>
