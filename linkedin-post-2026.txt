@@ -1,23 +1,39 @@
-Imagine building a 1,048,575-brick tower where one slip ruins everything. Would you pay one $40 genius to build it in a single breath — or a $0.50 apprentice who checks every brick before placing the next?
+Imagine stacking 1,048,575 bricks where one slip ruins the whole tower.
 
-In late 2025, Meyerson et al. tested that exact choice on a 20-disk Towers of Hanoi (1,048,575 moves). Using a small model (gpt-4.1-mini), they isolated one move at a time and voted until one answer led by 3 (k = 3). Result: zero errors across a million steps.
+Would you pay one $40 genius to build it in one breath — or a $0.50 apprentice who checks every brick?
 
-You might assume 2026's smarter models outgrew that limit. Watch the left side of the video below: those coral walls mark where giant one-shot runs still shatter — 255 moves (Apple '25), 432 steps (Claude-4 Sonnet), and ~2,100 steps (GPT-5 Thinking, ICLR '26). Sinha et al. proved why: one slip inside a long chain causes "self-conditioning" — errors breed errors, and bigger models don't cure it.
+2025–2026 peer-reviewed results settle it:
 
-Now watch the right side. Each dot is one tiny, verifiable step. Each ring's area is its Dec 2026 output price — from the $0.50 golden core (Haiku 5.5 / GPT-6 Luna) out to the $40 rim (Fable 5.2 / GPT-6.3 Astra), an 80× gap. Because voting scales only as k ≈ O(ln S), going 1,000× longer lifts votes from 2 to 3. The gold-and-emerald spiral clears all 1,048,575 steps for <4% of a single frontier pass.
+• Giant one-shot runs still break early — 255 steps (Apple '25), 432 (Claude-4 Sonnet), ~2,100 (GPT-5 Thinking, ICLR '26). One slip triggers "self-conditioning": errors breed errors.
+• Tiny checked steps finish with zero errors — Meyerson et al. (MAKER) cleared 1,048,575 steps using a small model + simple voting (margin k = 3).
+• Dec 2026 price gap is 80× — $0.50/M (Haiku 5.5 / GPT-6 Luna) vs $40/M (Fable 5.2 / GPT-6.3 Astra). Checking every brick costs <4% of one flagship pass.
 
-Anyone can apply this to cut AI costs today: stop paying a $40/M surgeon to sort mail. Split tasks by how easily each step can be checked, then solve a Linear Program — minimize Σ (steps × cost) while keeping risk Σ [steps × −ln(accuracy)] ≤ −ln(target SLA).
+How anyone can apply this today:
+Stop paying a $40 surgeon to sort mail.
 
-On a 100-step Claude Code sprint (verified with scipy): routing search & translation (45 steps) to Haiku 5.5, test-checked edits (30 steps) 82% Haiku / 18% Sonnet, and tricky refactors (25 steps) to Opus/Fable hits 95.0% reliability for $3.94 — beating All-Sonnet (90.4% at $4.56), while saving 71.7% vs All-Fable ($13.92) and 47.3% vs All-Opus ($7.48).
+Split tasks by checkability, then pick the cheapest mix that holds your reliability target:
 
-Honest limits: use plain code where rules are rigid; LEAD (Mar 2026) showed rare choke-points need short lookahead; auto-splitting messy tasks remains open.
+  Goal:       Minimize total spend
+  Guardrail:  Keep end-to-end reliability ≥ 95%
+  Method:     Exact Linear Program (Python / scipy in repo)
 
-Interactive visual + Claude Code LP router:
+Verified on a 100-step Claude Code sprint:
+→ 45 routine steps → Haiku 5.5
+→ 30 test-checked edits → 82% Haiku / 18% Sonnet
+→ 25 deep refactors → Opus / Fable
+
+Result: $3.94 at 95.0% reliability — beating All-Sonnet ($4.56 @ 90.4%), while saving 71.7% vs All-Fable ($13.92) and 47.3% vs All-Opus ($7.48).
+
+Limits: use plain code for fixed rules, short lookahead at choke-points (LEAD, Mar '26), and auto-splitting messy tasks stays open.
+
+Try your own task & see instant savings (Interactive Circos + Guide):
 https://mithridatemelik.github.io/books/smallest-model-first/
 
-Books, PDFs & runnable code:
-https://mithridatemelik.github.io/books/
-https://github.com/mithridatemelik/books
+2m20s narrated walkthrough:
+https://mithridatemelik.github.io/books/smallest-model-first/circos-astrolabe-walkthrough-2026.mp4
+
+Code, LP solver & books: https://mithridatemelik.github.io/books/
+Papers: MAKER (https://arxiv.org/abs/2511.09030) · Apple (https://arxiv.org/abs/2506.06941) · ICLR '26 (https://arxiv.org/abs/2509.09677) · LEAD (https://arxiv.org/abs/2603.06870)
 
 Closing quatrain (ruba'i), inspired by Rumi and Khayyam:
 
@@ -30,9 +46,3 @@ Juz bo hayrat kamtarin shumor, yak, naomad peshi nazar,
 Lekin adade sokhta nashud be yak dar nazar.
 Tanho tu yaki va mo shumori digarem,
 Faqat tu doni, ki kujo ravi az yak to digar.
-
-Sources:
-• MAKER: https://arxiv.org/abs/2511.09030
-• Apple: https://arxiv.org/abs/2506.06941
-• ICLR '26: https://arxiv.org/abs/2509.09677
-• LEAD: https://arxiv.org/abs/2603.06870

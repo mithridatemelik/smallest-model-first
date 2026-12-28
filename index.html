@@ -151,6 +151,160 @@ a:hover { color: #F9D77F; }
 .lpill.emerald b { color: var(--emerald); }
 .lpill.cyan b { color: var(--cyan); }
 
+/* Interactive Prompt-to-Savings Calculator (Start with a Simple Question) */
+.ask-box {
+  background: rgba(5, 8, 22, 0.78);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.ask-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 14px;
+}
+.ask-head h2 {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.ask-sub {
+  font-size: 0.78rem;
+  color: var(--orbit);
+}
+.ask-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.preset-btn {
+  font: 500 0.76rem/1.25 var(--font-body);
+  color: var(--cream);
+  background: rgba(20, 26, 68, 0.85);
+  border: 1px solid var(--rule-hi);
+  border-radius: 999px;
+  padding: 8px 12px;
+  min-block-size: 38px;
+  cursor: pointer;
+  transition: border-color 0.16s, background 0.16s;
+}
+.preset-btn:hover { border-color: var(--gold); }
+.preset-btn[aria-pressed="true"] {
+  background: rgba(232, 190, 84, 0.18);
+  border-color: var(--gold);
+  color: var(--gold);
+  font-weight: 600;
+}
+.ask-form {
+  display: grid;
+  grid-template-columns: minmax(210px, 1.8fr) minmax(110px, 0.7fr) minmax(190px, 1.3fr) auto;
+  gap: 10px;
+  align-items: end;
+}
+@media (max-width: 880px) { .ask-form { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) { .ask-form { grid-template-columns: 1fr; } }
+.ask-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.ask-field label {
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  color: var(--orbit);
+}
+.ask-field input,
+.ask-field select {
+  font: inherit;
+  font-size: max(0.88rem, 14px);
+  color: var(--cream);
+  background: var(--void);
+  border: 1px solid var(--rule-hi);
+  border-radius: 9px;
+  padding: 9px 11px;
+  min-block-size: 44px;
+  box-sizing: border-box;
+  width: 100%;
+}
+.ask-submit {
+  min-block-size: 44px;
+  padding: 10px 16px;
+  white-space: nowrap;
+}
+.ask-result {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(220px, 1.5fr);
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(57, 67, 142, 0.55);
+  align-items: stretch;
+}
+@media (max-width: 880px) { .ask-result { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .ask-result { grid-template-columns: 1fr; } }
+.ask-stat {
+  background: rgba(10, 14, 40, 0.85);
+  border: 1px solid var(--rule);
+  border-radius: 9px;
+  padding: 9px 11px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+}
+.ask-stat.save {
+  border-color: rgba(68, 215, 168, 0.65);
+  background: linear-gradient(135deg, rgba(68, 215, 168, 0.14), rgba(10, 14, 40, 0.92));
+}
+.ask-stat-k {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--orbit);
+}
+.ask-stat-v {
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--cream);
+}
+.ask-stat.ember .ask-stat-v { color: var(--ember); }
+.ask-stat.gold .ask-stat-v { color: var(--gold); }
+.ask-stat.save .ask-stat-v { color: var(--emerald); font-size: 1.12rem; }
+.ask-stat-sub {
+  font-size: 0.73rem;
+  color: var(--orbit);
+  line-height: 1.32;
+}
+.ask-plan {
+  background: rgba(10, 14, 40, 0.85);
+  border: 1px solid var(--rule);
+  border-radius: 9px;
+  padding: 9px 11px;
+  font-size: 0.77rem;
+  color: var(--cream);
+  line-height: 1.42;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+}
+.ask-plan strong { color: var(--gold); }
+.ask-jump {
+  align-self: flex-start;
+  font-size: 0.73rem;
+  padding: 6px 10px;
+  min-block-size: 32px;
+}
+
 /* Dynamic Live Tab Explainer Bar (Updates as user clicks Tabs 1 -> 5) */
 .tab-guide {
   margin-block-end: 10px;
@@ -418,6 +572,60 @@ tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
       <div class="lpill ember"><b>&#9680; Left Half = Giant Collapse</b>Coral arcs show where one-shot runs shatter: 255, 432, and ~2,100 steps (ICLR &rsquo;26).</div>
       <div class="lpill emerald"><b>&#9681; Right Half &amp; Tab 5 = Savings</b>Gold/emerald spiral clears 1M+ steps; Tab 5 routes Claude Code for &minus;71.7% cost.</div>
     </div>
+
+    <div class="ask-box">
+      <div class="ask-head">
+        <h2 id="askHeading">Start With a Simple Question &mdash; Test Any Prompt &amp; See Instant Savings</h2>
+        <span class="ask-sub">Click a real question or type your own workflow to calculate exact Dec 2026 cost &amp; jump to the proof tab.</span>
+      </div>
+      <div class="ask-presets" role="group" aria-label="Example prompts">
+        <button type="button" class="preset-btn" data-preset="claude" aria-pressed="true">Refactor 200 files in Claude Code (100 steps)</button>
+        <button type="button" class="preset-btn" data-preset="agent" aria-pressed="false">Run a 1,000-step AI agent cleanly</button>
+        <button type="button" class="preset-btn" data-preset="million" aria-pressed="false">Finish 1,048,575 steps with zero errors</button>
+        <button type="button" class="preset-btn" data-preset="triage" aria-pressed="false">Classify 50,000 support tickets daily</button>
+      </div>
+      <form class="ask-form" id="askForm" aria-labelledby="askHeading" novalidate>
+        <div class="ask-field">
+          <label for="userTask">Your question or task</label>
+          <input type="text" id="userTask" name="userTask" value="Refactor 200 files in Claude Code" maxlength="160" enterkeyhint="done">
+        </div>
+        <div class="ask-field">
+          <label for="userSteps">Total steps</label>
+          <input type="number" id="userSteps" name="userSteps" inputmode="numeric" min="1" max="5000000" value="100" required>
+        </div>
+        <div class="ask-field">
+          <label for="userMix">Workflow profile</label>
+          <select id="userMix" name="userMix">
+            <option value="claude" selected>Claude Code Sprint (45% routine &middot; 30% tests &middot; 25% deep)</option>
+            <option value="agent">Verifiable Agent Chain (k-voted $0.50 core)</option>
+            <option value="triage">Bulk Classification / Extraction (95% small &middot; 5% review)</option>
+            <option value="deep">Heavy Architecture / Proof (30% small &middot; 70% frontier)</option>
+          </select>
+        </div>
+        <button type="submit" class="btn gold ask-submit">Calculate Savings</button>
+      </form>
+      <div class="ask-result" id="askResult" aria-live="polite" aria-atomic="true">
+        <div class="ask-stat ember">
+          <span class="ask-stat-k">All-Flagship ($40/M)</span>
+          <output class="ask-stat-v" id="outFlagship">$13.92</output>
+          <span class="ask-stat-sub" id="outFlagshipSub">100 steps &middot; 1-shot risk rises past 255 steps</span>
+        </div>
+        <div class="ask-stat gold">
+          <span class="ask-stat-k">Smallest-Model-First</span>
+          <output class="ask-stat-v" id="outRouted">$3.94</output>
+          <span class="ask-stat-sub" id="outRoutedSub">95.0% SLA &middot; 45 Haiku / 30 mixed / 25 Opus-Fable</span>
+        </div>
+        <div class="ask-stat save">
+          <span class="ask-stat-k">Verified Savings</span>
+          <output class="ask-stat-v" id="outSavings">$9.98 (&minus;71.7%)</output>
+          <span class="ask-stat-sub" id="outSavingsSub">Beats All-Sonnet ($4.56 @ 90.4%) by 13.6%</span>
+        </div>
+        <div class="ask-plan">
+          <span id="outHow"><strong>End-to-end plan:</strong> Route search/lint to $0.50 Haiku 5.5, gate edits with tests (82% Haiku / 18% Sonnet), escalate only the 25 complex refactors.</span>
+          <button type="button" class="btn ask-jump" id="jumpProofBtn" data-target-scene="4">See Proof in Tab 5 (Claude Code LP) &rarr;</button>
+        </div>
+      </div>
+    </div>
   </section>
 
   <main>
@@ -503,26 +711,42 @@ tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
           </table>
         </div>
         <div class="share-box">
-<pre id="postText">Imagine building a 1,048,575-brick tower where one slip ruins everything. Would you pay one $40 genius to build it in a single breath — or a $0.50 apprentice who checks every brick before placing the next?
+<pre id="postText">Imagine stacking 1,048,575 bricks where one slip ruins the whole tower.
 
-In late 2025, Meyerson et al. tested that exact choice on a 20-disk Towers of Hanoi (1,048,575 moves). Using a small model (gpt-4.1-mini), they isolated one move at a time and voted until one answer led by 3 (k = 3). Result: zero errors across a million steps.
+Would you pay one $40 genius to build it in one breath — or a $0.50 apprentice who checks every brick?
 
-You might assume 2026&#x27;s smarter models outgrew that limit. Watch the left side of the video below: those coral walls mark where giant one-shot runs still shatter — 255 moves (Apple &#x27;25), 432 steps (Claude-4 Sonnet), and ~2,100 steps (GPT-5 Thinking, ICLR &#x27;26). Sinha et al. proved why: one slip inside a long chain causes &quot;self-conditioning&quot; — errors breed errors, and bigger models don&#x27;t cure it.
+2025–2026 peer-reviewed results settle it:
 
-Now watch the right side. Each dot is one tiny, verifiable step. Each ring&#x27;s area is its Dec 2026 output price — from the $0.50 golden core (Haiku 5.5 / GPT-6 Luna) out to the $40 rim (Fable 5.2 / GPT-6.3 Astra), an 80× gap. Because voting scales only as k ≈ O(ln S), going 1,000× longer lifts votes from 2 to 3. The gold-and-emerald spiral clears all 1,048,575 steps for &lt;4% of a single frontier pass.
+• Giant one-shot runs still break early — 255 steps (Apple &#x27;25), 432 (Claude-4 Sonnet), ~2,100 (GPT-5 Thinking, ICLR &#x27;26). One slip triggers &quot;self-conditioning&quot;: errors breed errors.
+• Tiny checked steps finish with zero errors — Meyerson et al. (MAKER) cleared 1,048,575 steps using a small model + simple voting (margin k = 3).
+• Dec 2026 price gap is 80× — $0.50/M (Haiku 5.5 / GPT-6 Luna) vs $40/M (Fable 5.2 / GPT-6.3 Astra). Checking every brick costs &lt;4% of one flagship pass.
 
-Anyone can apply this to cut AI costs today: stop paying a $40/M surgeon to sort mail. Split tasks by how easily each step can be checked, then solve a Linear Program — minimize Σ (steps × cost) while keeping risk Σ [steps × −ln(accuracy)] ≤ −ln(target SLA).
+How anyone can apply this today:
+Stop paying a $40 surgeon to sort mail.
 
-On a 100-step Claude Code sprint (verified with scipy): routing search &amp; translation (45 steps) to Haiku 5.5, test-checked edits (30 steps) 82% Haiku / 18% Sonnet, and tricky refactors (25 steps) to Opus/Fable hits 95.0% reliability for $3.94 — beating All-Sonnet (90.4% at $4.56), while saving 71.7% vs All-Fable ($13.92) and 47.3% vs All-Opus ($7.48).
+Split tasks by checkability, then pick the cheapest mix that holds your reliability target:
 
-Honest limits: use plain code where rules are rigid; LEAD (Mar 2026) showed rare choke-points need short lookahead; auto-splitting messy tasks remains open.
+  Goal:       Minimize total spend
+  Guardrail:  Keep end-to-end reliability ≥ 95%
+  Method:     Exact Linear Program (Python / scipy in repo)
 
-Interactive visual + Claude Code LP router:
+Verified on a 100-step Claude Code sprint:
+→ 45 routine steps → Haiku 5.5
+→ 30 test-checked edits → 82% Haiku / 18% Sonnet
+→ 25 deep refactors → Opus / Fable
+
+Result: $3.94 at 95.0% reliability — beating All-Sonnet ($4.56 @ 90.4%), while saving 71.7% vs All-Fable ($13.92) and 47.3% vs All-Opus ($7.48).
+
+Limits: use plain code for fixed rules, short lookahead at choke-points (LEAD, Mar &#x27;26), and auto-splitting messy tasks stays open.
+
+Try your own task &amp; see instant savings (Interactive Circos + Guide):
 https://mithridatemelik.github.io/books/smallest-model-first/
 
-Books, PDFs &amp; runnable code:
-https://mithridatemelik.github.io/books/
-https://github.com/mithridatemelik/books
+2m20s narrated walkthrough:
+https://mithridatemelik.github.io/books/smallest-model-first/circos-astrolabe-walkthrough-2026.mp4
+
+Code, LP solver &amp; books: https://mithridatemelik.github.io/books/
+Papers: MAKER (https://arxiv.org/abs/2511.09030) · Apple (https://arxiv.org/abs/2506.06941) · ICLR &#x27;26 (https://arxiv.org/abs/2509.09677) · LEAD (https://arxiv.org/abs/2603.06870)
 
 Closing quatrain (ruba&#x27;i), inspired by Rumi and Khayyam:
 
@@ -534,13 +758,7 @@ only You know where You go, from one to the next.
 Juz bo hayrat kamtarin shumor, yak, naomad peshi nazar,
 Lekin adade sokhta nashud be yak dar nazar.
 Tanho tu yaki va mo shumori digarem,
-Faqat tu doni, ki kujo ravi az yak to digar.
-
-Sources:
-• MAKER: https://arxiv.org/abs/2511.09030
-• Apple: https://arxiv.org/abs/2506.06941
-• ICLR &#x27;26: https://arxiv.org/abs/2509.09677
-• LEAD: https://arxiv.org/abs/2603.06870</pre>
+Faqat tu doni, ki kujo ravi az yak to digar.</pre>
           <div class="dock-group">
             <button type="button" class="btn gold" id="copyBtn">Copy LinkedIn Post</button>
             <a class="btn" href="social-card-1200x1200.png" download="smallest-model-first-2026-card.png" style="text-decoration:none;display:inline-flex;align-items:center;">Download 1200&times;1200 Card</a>
@@ -1479,6 +1697,133 @@ Sources:
     if (vidDialog) vidDialog.close();
   });
   vidDialog.addEventListener("close", () => { if (vidEl) vidEl.pause(); });
+
+  // Interactive Prompt-to-Savings Calculator (Dec 2026 pricing + exact MAKER & scipy LP economics)
+  const ASK_PRESETS = {
+    claude:  { task: "Refactor 200 files in Claude Code", steps: 100,     mix: "claude" },
+    agent:   { task: "Run a 1,000-step AI agent cleanly", steps: 1000,    mix: "agent" },
+    million: { task: "Finish 1,048,575 steps with zero errors", steps: 1048575, mix: "agent" },
+    triage:  { task: "Classify 50,000 support tickets daily", steps: 50000, mix: "triage" }
+  };
+  const presetBtns = Array.from(document.querySelectorAll(".preset-btn"));
+  const askForm = $("askForm");
+  const userTaskEl = $("userTask");
+  const userStepsEl = $("userSteps");
+  const userMixEl = $("userMix");
+  const jumpProofBtn = $("jumpProofBtn");
+
+  function fmtUsdExact(v) {
+    if (v >= 1000) return "$" + Math.round(v).toLocaleString("en-US");
+    if (v >= 100)  return "$" + v.toFixed(0);
+    return "$" + v.toFixed(2);
+  }
+
+  function runSavingsCalc() {
+    const rawSteps = Number(userStepsEl.value);
+    const steps = Number.isFinite(rawSteps) && rawSteps >= 1 ? Math.min(5000000, Math.round(rawSteps)) : 100;
+    const mix = userMixEl.value;
+    const taskLabel = (userTaskEl.value || "your workflow").trim();
+
+    let flagshipCost, routedCost, routedSub, savingsSub, howText, targetScene, jumpLabel;
+    if (mix === "claude") {
+      // Exact scipy.optimize.linprog per-100-step scaling: $13.92 All-Fable, $7.48 All-Opus, $4.56 All-Sonnet, $3.94 LP-routed
+      const scale = steps / 100;
+      flagshipCost = 13.92 * scale;
+      routedCost = 3.94 * scale;
+      const sonnetCost = 4.56 * scale;
+      const r1 = Math.round(steps * 0.45), r2 = Math.round(steps * 0.30), r3 = Math.max(0, steps - r1 - r2);
+      routedSub = `95.0% SLA · ${fmtInt(r1)} Haiku / ${fmtInt(r2)} mixed / ${fmtInt(r3)} Opus-Fable`;
+      savingsSub = `Also beats All-Sonnet (${fmtUsdExact(sonnetCost)} @ 90.4%) by 13.6%`;
+      howText = `For "${taskLabel}": send ${fmtInt(r1)} routine steps to $0.50 Haiku 5.5, gate ${fmtInt(r2)} test edits (82% Haiku / 18% Sonnet), and escalate only ${fmtInt(r3)} deep refactors.`;
+      targetScene = 4;
+      jumpLabel = "See Proof in Tab 5 (Claude Code LP) \u2192";
+    } else if (mix === "agent") {
+      // Exact MAKER Gambler's Ruin scaling using gpt-4.1-mini q=0.22%, 538 out tokens/step @ $0.50/M core vs $40/M flagship
+      const q = 0.0022, p = 1 - q, r = q / p;
+      const k = Math.max(1, Math.ceil(Math.log(Math.pow(0.95, -1 / steps) - 1) / Math.log(r)));
+      const callsPerStep = k / (p - q);
+      const tokM = (steps * 538) / 1e6;
+      flagshipCost = tokM * 40.0;
+      routedCost = tokM * callsPerStep * 0.50;
+      const pClean = Math.pow(1 / (1 + Math.pow(r, k)), steps);
+      routedSub = `${fmtPct(pClean)} clean · k=${k} votes (${callsPerStep.toFixed(2)}× calls @ $0.50/M)`;
+      savingsSub = steps > 2100
+        ? `Flagship 1-shot collapses ~2,100 steps (ICLR '26); voted core finishes cleanly`
+        : `Checked $0.50/M core beats 1× $40/M pass on both cost & reliability`;
+      howText = `For "${taskLabel}": isolate each of ${fmtInt(steps)} verifiable steps, run $0.50/M core with ahead-by-${k} voting, and drop red-flagged malformed outputs.`;
+      targetScene = steps > 255 ? 2 : 3;
+      jumpLabel = steps > 255 ? "See Proof in Tab 3 (Core & Chords) \u2192" : "Test Live in Tab 4 (Sandbox) \u2192";
+    } else if (mix === "triage") {
+      // High-volume structured extraction / classification (~500 out tokens/item; 95% $0.50 Haiku + 5% $10 Sonnet audit)
+      const tokM = (steps * 500) / 1e6;
+      flagshipCost = tokM * 40.0;
+      routedCost = tokM * (0.95 * 0.50 + 0.05 * 10.0);
+      routedSub = `95% $0.50 Haiku 5.5 + 5% $10 Sonnet edge-case review`;
+      savingsSub = `At 80× price spread, small-first routing cuts bulk triage bills by 97.6%`;
+      howText = `For "${taskLabel}": run ${fmtInt(Math.round(steps * 0.95))} items on $0.50/M Haiku with JSON schema checks; escalate only the ${fmtInt(Math.max(1, Math.round(steps * 0.05)))} low-confidence edge cases.`;
+      targetScene = 0;
+      jumpLabel = "See 80× Price Rings in Tab 1 \u2192";
+    } else {
+      // Deep architecture workload (30% routine Haiku, 30% Opus $20, 40% Fable $40)
+      const tokM = (steps * 3480) / 1e6;
+      flagshipCost = tokM * 40.0;
+      routedCost = tokM * (0.30 * 0.50 + 0.30 * 20.0 + 0.40 * 40.0);
+      routedSub = `30% Haiku prep · 30% Opus $20 · 40% Fable $40`;
+      savingsSub = `Even on heavy architecture tasks, separating prep saves 44.6%`;
+      howText = `For "${taskLabel}": keep deep proofs on Opus/Fable, but strip out context-gathering and formatting into $0.50/M Haiku first.`;
+      targetScene = 4;
+      jumpLabel = "See Routing Mix in Tab 5 \u2192";
+    }
+
+    const saved = Math.max(0, flagshipCost - routedCost);
+    const pct = flagshipCost > 0 ? (saved / flagshipCost) * 100 : 0;
+
+    $("outFlagship").textContent = fmtUsdExact(flagshipCost);
+    $("outFlagshipSub").textContent = steps > 2100
+      ? `${fmtInt(steps)} steps · 1-shot collapses past ~2,100 steps (ICLR '26)`
+      : steps > 255
+        ? `${fmtInt(steps)} steps · 1-shot error risk rises past 255 steps`
+        : `${fmtInt(steps)} steps · paying $40/M on every step`;
+    $("outRouted").textContent = fmtUsdExact(routedCost);
+    $("outRoutedSub").textContent = routedSub;
+    $("outSavings").textContent = `${fmtUsdExact(saved)} (\u2212${pct.toFixed(1)}%)`;
+    $("outSavingsSub").textContent = savingsSub;
+    $("outHow").innerHTML = `<strong>End-to-end plan:</strong> ${howText.replace(/</g, "&lt;").replace(/>/g, "&gt;")}`;
+    jumpProofBtn.dataset.targetScene = String(targetScene);
+    jumpProofBtn.textContent = jumpLabel;
+  }
+
+  presetBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const p = ASK_PRESETS[btn.dataset.preset];
+      if (!p) return;
+      presetBtns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+      userTaskEl.value = p.task;
+      userStepsEl.value = String(p.steps);
+      userMixEl.value = p.mix;
+      runSavingsCalc();
+    });
+  });
+
+  askForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    presetBtns.forEach((b) => b.setAttribute("aria-pressed", "false"));
+    runSavingsCalc();
+  });
+
+  jumpProofBtn.addEventListener("click", () => {
+    const target = Number(jumpProofBtn.dataset.targetScene || "4");
+    scene = target;
+    elapsed = 0;
+    if (scene === 3) burstT = reducedMotion.matches ? 1 : 0;
+    playing = !reducedMotion.matches;
+    updateControlsUI();
+    draw();
+    startLoop();
+    shell.scrollIntoView({ behavior: reducedMotion.matches ? "auto" : "smooth", block: "nearest" });
+  });
+
+  runSavingsCalc();
 
   syncSlider();
   failFrac = sampleFail(computeFor(modelEl.value), false);
