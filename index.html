@@ -111,6 +111,80 @@ a:hover { color: #F9D77F; }
 }
 .topbar-meta b { color: var(--gold); font-weight: 600; }
 
+/* Layman Guide Above the Visual (Instant 5-Second Interpretation) */
+.layman-strip {
+  background: linear-gradient(135deg, rgba(20, 26, 68, 0.88), rgba(10, 14, 40, 0.92));
+  border: 1px solid var(--rule-hi);
+  border-left: 3px solid var(--gold);
+  border-radius: 14px;
+  padding: 13px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.layman-lead {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--cream);
+  line-height: 1.48;
+}
+.layman-lead strong { color: var(--gold); }
+.layman-pills {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+@media (max-width: 860px) { .layman-pills { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 500px) { .layman-pills { grid-template-columns: 1fr; } }
+.lpill {
+  background: rgba(5, 8, 22, 0.72);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: 0.78rem;
+  color: var(--orbit);
+  line-height: 1.38;
+}
+.lpill b { display: block; font-family: var(--font-mono); font-size: 0.72rem; margin-bottom: 2px; }
+.lpill.gold b { color: var(--gold); }
+.lpill.ember b { color: var(--ember); }
+.lpill.emerald b { color: var(--emerald); }
+.lpill.cyan b { color: var(--cyan); }
+
+/* Dynamic Live Tab Explainer Bar (Updates as user clicks Tabs 1 -> 5) */
+.tab-guide {
+  margin-block-end: 10px;
+  padding: 9px 14px;
+  border-radius: 10px;
+  background: rgba(5, 8, 22, 0.84);
+  border: 1px solid var(--rule);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  font-size: 0.83rem;
+}
+.tab-guide-text { color: var(--cream); line-height: 1.42; }
+.tab-guide-text b { color: var(--gold); font-family: var(--font-mono); font-size: 0.78rem; margin-right: 6px; }
+.tab-guide-hint { font-family: var(--font-mono); font-size: 0.73rem; color: var(--emerald); white-space: nowrap; }
+
+/* Walkthrough Video Modal (Native <dialog> per Modern Web Guidance) */
+dialog.vid-modal {
+  background: var(--deep);
+  color: var(--cream);
+  border: 1px solid var(--rule-hi);
+  border-radius: 18px;
+  padding: 16px;
+  max-width: min(980px, 94vw);
+  width: 100%;
+  box-shadow: 0 32px 90px rgba(0, 0, 0, 0.75);
+}
+dialog.vid-modal::backdrop { background: rgba(3, 5, 16, 0.82); backdrop-filter: blur(4px); }
+.vid-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
+.vid-head h2 { margin: 0; font-family: var(--font-display); font-size: 1.05rem; font-weight: 500; }
+dialog.vid-modal video { width: 100%; border-radius: 12px; border: 1px solid var(--rule); background: #050816; display: block; }
+
 /* Unified Full-Stage Circos Astrolabe Observatory */
 .stage-card {
   background: linear-gradient(180deg, rgba(16, 21, 58, 0.94), rgba(7, 10, 30, 0.98));
@@ -333,11 +407,25 @@ tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
 <div class="page">
   <header class="topbar">
     <h1 id="main-content" tabindex="-1">Smallest model first</h1>
-    <div class="topbar-meta">Circos Astrolabe &middot; <b>80&times;</b> Dec 2026 Spread &middot; <b>1,048,575</b> Steps, <b>0</b> Errors &middot; <b>&minus;71.7%</b> Claude Code LP &middot; <a href="https://mithridatemelik.github.io/books/">Books &amp; PDFs &nearr;</a></div>
+    <div class="topbar-meta">Circos Astrolabe &middot; <b>80&times;</b> Dec 2026 Spread &middot; <b>1,048,575</b> Steps, <b>0</b> Errors &middot; <b>&minus;71.7%</b> Claude Code LP &middot; <button type="button" class="btn gold" id="openVideoBtn" style="padding:5px 11px;min-block-size:28px;font-size:0.74rem;margin-left:4px;">&#9654; Watch Annotated Walkthrough</button> &middot; <a href="https://mithridatemelik.github.io/books/">Books &amp; PDFs &nearr;</a></div>
   </header>
+
+  <section class="layman-strip" aria-label="Plain-English guide to reading this visualization">
+    <p class="layman-lead"><strong>In plain English:</strong> Imagine stacking <strong>1,048,575 bricks</strong> where one slip ruins the whole tower. Paying one <strong>$40</strong> genius to do it in one breath fails early; paying a <strong>$0.50</strong> apprentice to check every single brick finishes with <strong>zero errors</strong> for under <strong>4%</strong> of the cost. Click <strong>Tabs 1&ndash;5</strong> below to step through the entire proof.</p>
+    <div class="layman-pills">
+      <div class="lpill gold"><b>&#9679; Each Dot = 1 Checked Step</b>One tiny, verifiable decision radiating outward from step 1 to 1,048,575.</div>
+      <div class="lpill cyan"><b>&#9711; Circle Area = Model Price</b>Golden center &ldquo;1&rdquo; = $0.50/M (Haiku 5.5 / Luna); outer rim = $40/M (80&times; bigger area).</div>
+      <div class="lpill ember"><b>&#9680; Left Half = Giant Collapse</b>Coral arcs show where one-shot runs shatter: 255, 432, and ~2,100 steps (ICLR &rsquo;26).</div>
+      <div class="lpill emerald"><b>&#9681; Right Half &amp; Tab 5 = Savings</b>Gold/emerald spiral clears 1M+ steps; Tab 5 routes Claude Code for &minus;71.7% cost.</div>
+    </div>
+  </section>
 
   <main>
     <section class="stage-card" id="observatoryShell" aria-label="Unified Circos Astrolabe Proof Observatory">
+      <div class="tab-guide" aria-live="polite">
+        <span class="tab-guide-text" id="tabGuideText"><b>TAB 1 &middot; 80&times; PRICE RINGS:</b> Every nested circle&rsquo;s area equals its official December 2026 output token price &mdash; from $0.50/M at the golden center to $40/M on the coral outer rim.</span>
+        <span class="tab-guide-hint" id="tabGuideHint">Next: click Tab 2 to see where giant models shatter &rarr;</span>
+      </div>
       <div class="canvas-frame">
         <canvas id="orrery" width="1920" height="1200" role="img" aria-label="Unified Circos Astrolabe visualization uniting December 2026 80x model output price rings, outer Circos ribbons for 7 measured MAKER models, left-hemisphere ICLR 2026 one-shot collapse walls, right-hemisphere 1,048,575-step golden core spiral, embedded survival cliff curve, and logarithmic k-vote cost proof."></canvas>
         <div class="progress-bar" aria-hidden="true"><div class="progress-fill" id="cinemaProgress"></div></div>
@@ -493,6 +581,17 @@ Sources:
   </main>
 </div>
 
+<dialog class="vid-modal" id="videoDialog" aria-labelledby="vidDialogTitle">
+  <div class="vid-head">
+    <h2 id="vidDialogTitle">Annotated Walkthrough &mdash; How Every Dot, Ring &amp; Tab Works (End-to-End)</h2>
+    <button type="button" class="btn" id="closeVideoBtn">Close &times;</button>
+  </div>
+  <video id="walkthroughVideo" controls preload="metadata" poster="social-card-1200x1200.png">
+    <source src="circos-astrolabe-walkthrough-2026.mp4" type="video/mp4">
+    <track src="walkthrough-captions.vtt" kind="captions" srclang="en" label="English" default>
+  </video>
+</dialog>
+
 <script>
 (function () {
   "use strict";
@@ -626,9 +725,41 @@ Sources:
     return Math.min(0.95, Math.max(0.015, Math.log(1 - u * (1 - res.pFull)) / Math.log(res.pFull)));
   }
 
+  const SCENE_GUIDES = [
+    {
+      label: "TAB 1 \u00B7 80\u00D7 PRICE RINGS:",
+      text: "Every nested ring\u2019s area equals its official Dec 2026 output price \u2014 from $0.50/M at the golden core \u201C1\u201D (Haiku 5.5 / Luna) to $40/M at the coral rim (Fable 5.2 / Astra).",
+      hint: "Next: click Tab 2 to see one-shot collapse \u2192"
+    },
+    {
+      label: "TAB 2 \u00B7 COLLAPSE WALLS:",
+      text: "Watch the left half shatter at 255 (Apple \u201925), 432 (Claude-4 Sonnet), and ~2,100 steps (GPT-5, ICLR \u201926). Past mistakes in context trigger self-conditioning that bigger models don\u2019t cure.",
+      hint: "Next: click Tab 3 to watch the golden core spiral \u2192"
+    },
+    {
+      label: "TAB 3 \u00B7 CORE & CIRCOS CHORDS:",
+      text: "Each gold dot is one tiny checked step; emerald arcs show ahead-by-k voting catching slips. Hover or click any outer model arc on the right to inspect its chord, error rate, and 1M-step cost.",
+      hint: "Try hovering an outer model arc or click Tab 4 \u2192"
+    },
+    {
+      label: "TAB 4 \u00B7 LIVE SANDBOX:",
+      text: "Drag Disks (3\u201320), switch models, or untick Vote k-lead to watch unchecked runs collapse immediately \u2014 then tick it back on and hit Trial to verify >98% clean recovery.",
+      hint: "Next: click Tab 5 for Claude Code LP savings \u2192"
+    },
+    {
+      label: "TAB 5 \u00B7 CLAUDE CODE LP ROUTER:",
+      text: "Instead of paying a $40/M flagship to sort mail, our Linear Program routes 45 search/lint steps to Haiku, 30 test-gated edits 82% Haiku / 18% Sonnet, and 25 hard refactors to Opus \u2014 saving 71.7% at 95% SLA.",
+      hint: "Beats All-Sonnet ($3.94 vs $4.56) at higher reliability!"
+    }
+  ];
+
   function updateControlsUI() {
     sceneBtns.forEach((b, i) => b.classList.toggle("active", i === scene));
     playToggle.textContent = playing ? "Pause" : "Play";
+    const g = SCENE_GUIDES[scene] || SCENE_GUIDES[0];
+    const gt = $("tabGuideText"), gh = $("tabGuideHint");
+    if (gt) gt.innerHTML = `<b>${g.label}</b> ${g.text}`;
+    if (gh) gh.textContent = g.hint;
   }
 
   // Draw text curved along an upper/lower circular arc (Nadieh Bremer astrolabe craft!)
@@ -1334,6 +1465,20 @@ Sources:
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => done(true), () => done(false));
     else done(false);
   });
+
+  const vidDialog = $("videoDialog");
+  const vidEl = $("walkthroughVideo");
+  $("openVideoBtn").addEventListener("click", () => {
+    if (vidDialog && vidDialog.showModal) {
+      vidDialog.showModal();
+      if (vidEl) vidEl.play().catch(() => {});
+    }
+  });
+  $("closeVideoBtn").addEventListener("click", () => {
+    if (vidEl) vidEl.pause();
+    if (vidDialog) vidDialog.close();
+  });
+  vidDialog.addEventListener("close", () => { if (vidEl) vidEl.pause(); });
 
   syncSlider();
   failFrac = sampleFail(computeFor(modelEl.value), false);
