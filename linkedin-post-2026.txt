@@ -1,27 +1,23 @@
-A small model, one step at a time — and how to turn that proof into a Linear Program for enterprise & Claude Code cost savings going into 2027.
+A small model, one step at a time — and how to turn that 2026 proof into a Linear Program for enterprise & Claude Code cost savings.
 
 In late 2025, Meyerson et al. (arXiv:2511.09030) solved a 20-disk Towers of Hanoi — 1,048,575 dependent steps, 0 errors — using a small model (gpt-4.1-mini), one isolated step at a time, with ahead-by-k voting (k = 3).
 
-Three 2026 proofs show why the principle still stands:
+How to read the concentric visual above:
+- Each dot is one atomic, verifiable decision point (small enough to check deterministically or by vote) radiating from step 1 to 1,048,575.
+- Circle area = official Dec 2026 output price per 1M tokens: $0.50 golden core (Haiku 5.5 / GPT-6 Luna) up to $40 outer coral ring (Fable 5.2 / GPT-6.3 Astra) — an exact 80x spread.
+- Left hemisphere (coral walls): monolithic one-shot runs collapse at 255 (Apple '25), 432 (Claude-4 Sonnet), and ~2,100 steps (GPT-5 Thinking, ICLR '26) because prior errors in context cause self-conditioning — uncured by scaling size alone.
+- Right hemisphere (gold & emerald spiral): ahead-by-k voting from the 1x core scales only as k = O(ln S), clearing all 1,048,575 steps at <4% of a single frontier token pass.
 
-1. Math: At 99.78% per-step accuracy (q = 0.22%), unchecked runs collapse by step 315 (median) and drop below 1% by step 2,091. With ahead-by-k voting, k scales only as O(ln S) — going 1,000x longer (1,023 → 1,048,575) moves k from 2 to 3.
-2. ICLR 2026 (Sinha et al., arXiv:2509.09677): Proved "self-conditioning" makes prior slips in context trigger cascading errors — uncured by scaling model size alone. Even with exact plans upfront, 1-turn runs capped at 432 steps (Claude-4 Sonnet) and ~2,100 steps (GPT-5 Thinking).
-3. Dec 2026 pricing: Flagships (Claude Fable 5.2, GPT-6.3 Astra at $40/M output) still cost 80x small models (Claude Haiku 5.5, GPT-6 Luna at $0.50/M). Three voted small calls still spend under 4% of a single frontier pass.
+Applying this to Claude Code via Linear Programming:
+Taking logarithms turns multiplicative sprint reliability into an exact Linear Program: minimize Σ N_i c_{i,m} x_{i,m} subject to Σ N_i (−ln P_{i,m}) x_{i,m} ≤ −ln(T_target).
+On a 100-step Claude Code sprint (verified with scipy in our repo): routing search/lint/translation (45 steps) to Haiku 5.5, scoped test-gated edits (30 steps) 82% Haiku / 18% Sonnet, and refactors/architecture choke-points (25 steps) to Opus/Fable achieves 95.0% reliability for $3.94 — beating All-Sonnet (90.4% at $4.56) while cutting 71.7% vs All-Fable ($13.92) and 47.3% vs All-Opus ($7.48). Wire it today via Claude Code subagent model routing + deterministic test hooks or a lightweight local routing proxy.
 
-How engineering teams can apply this directly in Claude Code (Linear Programming for inference):
-Take the log of the reliability constraint and model selection becomes an exact Linear Program: minimize total cost Σ N_i c_{i,m} x_{i,m} subject to Σ N_i (−ln P_{i,m}) x_{i,m} ≤ −ln(T_target).
-On a 100-step Claude Code sprint (verified in our open scipy LP script):
-- Routing search, translation & boilerplate (45 steps) to Haiku 5.5 ($0.50/M) + schema/test gates,
-- Scoped unit-test edits (30 steps) 82% Haiku / 18% Sonnet + pytest/tsc checks,
-- Multi-file refactors & architecture choke-points (25 steps) to Opus/Fable only on escalation,
-achieves 95.0% sprint reliability for $3.94 — beating All-Sonnet (90.4% at $4.56) while cutting 71.7% vs All-Fable ($13.92) and 47.3% vs All-Opus ($7.48). You can wire this today with Claude Code subagent model routing + deterministic test hooks or a lightweight local routing proxy.
+Honest limits: write deterministic code wherever rules are formal; EPFL & Apple ML (LEAD, arXiv:2603.06870, Mar 2026) showed rare choke-point steps need short lookahead; and automatic task decomposition remains open.
 
-Honest limits: write deterministic code wherever rules are formal; EPFL & Apple ML (LEAD, arXiv:2603.06870, Mar 2026) showed memoryless steps need short lookahead on rare choke-points; and automatic decomposition of open-ended tasks remains open.
-
-Interactive Circos Astrolabe + Claude Code LP Router:
+Interactive Circos Astrolabe + Act 5 Claude Code LP Router:
 https://mithridatemelik.github.io/books/smallest-model-first/
 
-All public books, PDFs, notebooks & open Python proofs:
+All public books, PDFs, notebooks & runnable Python/LP proofs:
 https://mithridatemelik.github.io/books/
 https://github.com/mithridatemelik/books
 
@@ -34,3 +30,5 @@ Juz bo hayrat kamtarin shumor, yak, naomad peshi nazar,
 Lekin adade sokhta nashud be yak dar nazar.
 Tanho tu yaki va mo shumori digarem,
 Faqat tu doni, ki kujo ravi az yak to digar.
+
+Sources: Meyerson et al. (arXiv:2511.09030), Shojaee et al. (arXiv:2506.06941), Sinha et al. (ICLR 2026, arXiv:2509.09677), Pushkin & Abbé (arXiv:2603.06870).
