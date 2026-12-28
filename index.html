@@ -718,7 +718,9 @@ Would you pay one $40 genius to build it in one breath — or a $0.50 apprentice
 2025–2026 peer-reviewed results settle it:
 
 • Giant one-shot runs still break early — 255 steps (Apple &#x27;25), 432 (Claude-4 Sonnet), ~2,100 (GPT-5 Thinking, ICLR &#x27;26). One slip triggers &quot;self-conditioning&quot;: errors breed errors.
+
 • Tiny checked steps finish with zero errors — Meyerson et al. (MAKER) cleared 1,048,575 steps using a small model + simple voting (margin k = 3).
+
 • Dec 2026 price gap is 80× — $0.50/M (Haiku 5.5 / GPT-6 Luna) vs $40/M (Fable 5.2 / GPT-6.3 Astra). Checking every brick costs &lt;4% of one flagship pass.
 
 How anyone can apply this today:
@@ -727,10 +729,16 @@ Stop paying a $40 surgeon to sort mail.
 Split tasks by checkability, then pick the cheapest mix that holds your reliability target:
 
   Goal:       Minimize total spend
+              min Σ c(i,m) · x(i,m)
+
   Guardrail:  Keep end-to-end reliability ≥ 95%
+              Σ x(i,m) · (−ln P(i,m)) ≤ −ln(0.95)
+              with Σ x(i,m) = 1,  x(i,m) ≥ 0
+
   Method:     Exact Linear Program (Python / scipy in repo)
 
 Verified on a 100-step Claude Code sprint:
+
 → 45 routine steps → Haiku 5.5
 → 30 test-checked edits → 82% Haiku / 18% Sonnet
 → 25 deep refactors → Opus / Fable
@@ -738,15 +746,6 @@ Verified on a 100-step Claude Code sprint:
 Result: $3.94 at 95.0% reliability — beating All-Sonnet ($4.56 @ 90.4%), while saving 71.7% vs All-Fable ($13.92) and 47.3% vs All-Opus ($7.48).
 
 Limits: use plain code for fixed rules, short lookahead at choke-points (LEAD, Mar &#x27;26), and auto-splitting messy tasks stays open.
-
-Try your own task &amp; see instant savings (Interactive Circos + Guide):
-https://mithridatemelik.github.io/books/smallest-model-first/
-
-2m20s narrated walkthrough:
-https://mithridatemelik.github.io/books/smallest-model-first/circos-astrolabe-walkthrough-2026.mp4
-
-Code, LP solver &amp; books: https://mithridatemelik.github.io/books/
-Papers: MAKER (https://arxiv.org/abs/2511.09030) · Apple (https://arxiv.org/abs/2506.06941) · ICLR &#x27;26 (https://arxiv.org/abs/2509.09677) · LEAD (https://arxiv.org/abs/2603.06870)
 
 Closing quatrain (ruba&#x27;i), inspired by Rumi and Khayyam:
 
@@ -758,7 +757,24 @@ only You know where You go, from one to the next.
 Juz bo hayrat kamtarin shumor, yak, naomad peshi nazar,
 Lekin adade sokhta nashud be yak dar nazar.
 Tanho tu yaki va mo shumori digarem,
-Faqat tu doni, ki kujo ravi az yak to digar.</pre>
+Faqat tu doni, ki kujo ravi az yak to digar.
+
+Links &amp; Proofs:
+
+• Interactive Circos + Prompt Calculator:
+  https://mithridatemelik.github.io/books/smallest-model-first/
+
+• Full Narrated Walkthrough Video:
+  https://mithridatemelik.github.io/books/smallest-model-first/circos-astrolabe-walkthrough-2026.mp4
+
+• Code, LP Solver &amp; Books:
+  https://mithridatemelik.github.io/books/
+
+• Papers:
+  MAKER: https://arxiv.org/abs/2511.09030
+  Apple: https://arxiv.org/abs/2506.06941
+  ICLR &#x27;26: https://arxiv.org/abs/2509.09677
+  LEAD: https://arxiv.org/abs/2603.06870</pre>
           <div class="dock-group">
             <button type="button" class="btn gold" id="copyBtn">Copy LinkedIn Post</button>
             <a class="btn" href="social-card-1200x1200.png" download="smallest-model-first-2026-card.png" style="text-decoration:none;display:inline-flex;align-items:center;">Download 1200&times;1200 Card</a>
@@ -882,6 +898,7 @@ Faqat tu doni, ki kujo ravi az yak to digar.</pre>
   }
 
   let playing = !reducedMotion.matches;
+  let autoTour = true;
   let offscreen = false;
   let scene = reducedMotion.matches ? 3 : 0;
   let elapsed = reducedMotion.matches ? SCENE_DURS[3] : 0;
@@ -1605,7 +1622,7 @@ Faqat tu doni, ki kujo ravi az yak to digar.</pre>
     lastTs = ts;
     if (playing && !offscreen) {
       clock += dt;
-      if (scene < 4) {
+      if (autoTour && scene < 4) {
         elapsed += dt;
         if (elapsed >= SCENE_DURS[scene]) {
           scene++;
@@ -1614,7 +1631,7 @@ Faqat tu doni, ki kujo ravi az yak to digar.</pre>
           updateControlsUI();
         }
       } else {
-        elapsed = Math.min(SCENE_DURS[4], elapsed + dt);
+        elapsed = Math.min(SCENE_DURS[scene], elapsed + dt);
       }
       if (scene === 3 && burstT < 1) burstT = Math.min(1, burstT + dt / 2.2);
       draw();
@@ -1657,6 +1674,7 @@ Faqat tu doni, ki kujo ravi az yak to digar.</pre>
   votesEl.addEventListener("change", () => recalc(false));
   burstBtn.addEventListener("click", () => recalc(true));
   sceneBtns.forEach((b) => b.addEventListener("click", () => {
+    autoTour = false;
     scene = Number(b.dataset.scene);
     elapsed = 0;
     if (scene === 3) burstT = reducedMotion.matches ? 1 : 0;
@@ -1671,6 +1689,7 @@ Faqat tu doni, ki kujo ravi az yak to digar.</pre>
     if (playing) startLoop(); else stopLoop();
   });
   replayBtn.addEventListener("click", () => {
+    autoTour = true;
     clock = 0; scene = 0; elapsed = 0; playing = true;
     updateControlsUI(); draw(); startLoop();
   });
@@ -1812,6 +1831,7 @@ Faqat tu doni, ki kujo ravi az yak to digar.</pre>
   });
 
   jumpProofBtn.addEventListener("click", () => {
+    autoTour = false;
     const target = Number(jumpProofBtn.dataset.targetScene || "4");
     scene = target;
     elapsed = 0;
