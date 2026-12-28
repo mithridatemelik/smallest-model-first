@@ -21,7 +21,7 @@ All public books, PDFs, notebooks & runnable Python/LP proofs:
 https://mithridatemelik.github.io/books/
 https://github.com/mithridatemelik/books
 
-A closing quatrain (ruba'i) — original verse inspired by the mathematical poetry of Omar Khayyám and Rumi:
+A closing quatrain (ruba'i) — original verse inspired by Rumi and Khayyam:
 
 Only in wonder did the smallest number, one, come into view,
 yet no number was ever built without the one in view.
