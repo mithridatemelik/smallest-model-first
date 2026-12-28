@@ -1,26 +1,21 @@
-A small model, one step at a time — and how to turn that 2026 proof into a Linear Program for enterprise & Claude Code cost savings.
+Imagine building a 1,048,575-brick tower where one slip ruins everything. Would you pay one $40 genius to build it in a single breath — or a $0.50 apprentice who checks every brick before placing the next?
 
-In late 2025, Meyerson et al. solved a 20-disk Towers of Hanoi — 1,048,575 dependent steps, 0 errors — using a small model (gpt-4.1-mini), one isolated step at a time, with ahead-by-k voting (k = 3).
+In late 2025, Meyerson et al. tested that exact choice on a 20-disk Towers of Hanoi (1,048,575 moves). Using a small model (gpt-4.1-mini), they isolated one move at a time and voted until one answer led by 3 (k = 3). Result: zero errors across a million steps.
 
-How to read the concentric visual above:
-- Each dot is one atomic, verifiable decision point (checked deterministically or by vote) radiating from step 1 to 1,048,575.
-- Circle area = Dec 2026 output price per 1M tokens: $0.50 golden core (Haiku 5.5 / GPT-6 Luna) up to $40 outer coral ring (Fable 5.2 / GPT-6.3 Astra) — an exact 80× spread.
-- Left hemisphere (coral walls): monolithic one-shot runs collapse at 255 (Apple '25), 432 (Claude-4 Sonnet), and ~2,100 steps (GPT-5 Thinking, ICLR '26) because prior slips in context trigger self-conditioning — uncured by scaling size alone.
-- Right hemisphere (gold & emerald spiral): ahead-by-k voting from the 1× core grows only logarithmically — k ≈ O(ln S) — clearing all 1,048,575 steps at <4% of a single frontier pass.
+You might assume 2026's smarter models outgrew that limit. Watch the left side of the video below: those coral walls mark where giant one-shot runs still shatter — 255 moves (Apple '25), 432 steps (Claude-4 Sonnet), and ~2,100 steps (GPT-5 Thinking, ICLR '26). Sinha et al. proved why: one slip inside a long chain causes "self-conditioning" — errors breed errors, and bigger models don't cure it.
 
-Applying this to Claude Code via Linear Programming:
-Taking logs turns sprint reliability into an exact Linear Program:
-• Minimize total cost: Σ (steps × model cost)
-• Subject to total risk: Σ [steps × −ln(step accuracy)] ≤ −ln(target SLA)
+Now watch the right side. Each dot is one tiny, verifiable step. Each ring's area is its Dec 2026 output price — from the $0.50 golden core (Haiku 5.5 / GPT-6 Luna) out to the $40 rim (Fable 5.2 / GPT-6.3 Astra), an 80× gap. Because voting scales only as k ≈ O(ln S), going 1,000× longer lifts votes from 2 to 3. The gold-and-emerald spiral clears all 1,048,575 steps for <4% of a single frontier pass.
 
-On a 100-step Claude Code sprint (verified with scipy in our repo): routing search/lint/translation (45 steps) to Haiku 5.5, test-gated edits (30 steps) 82% Haiku / 18% Sonnet, and refactors/architecture (25 steps) to Opus/Fable achieves 95.0% reliability for $3.94 — beating All-Sonnet (90.4% at $4.56) while cutting 71.7% vs All-Fable ($13.92) and 47.3% vs All-Opus ($7.48). Wire it via Claude Code subagent routing + deterministic test hooks or a lightweight local proxy.
+Anyone can apply this to cut AI costs today: stop paying a $40/M surgeon to sort mail. Split tasks by how easily each step can be checked, then solve a Linear Program — minimize Σ (steps × cost) while keeping risk Σ [steps × −ln(accuracy)] ≤ −ln(target SLA).
 
-Honest limits: write deterministic code where rules are formal; LEAD (Mar 2026) showed rare choke-points need short lookahead; automatic task decomposition remains open.
+On a 100-step Claude Code sprint (verified with scipy): routing search & translation (45 steps) to Haiku 5.5, test-checked edits (30 steps) 82% Haiku / 18% Sonnet, and tricky refactors (25 steps) to Opus/Fable hits 95.0% reliability for $3.94 — beating All-Sonnet (90.4% at $4.56), while saving 71.7% vs All-Fable ($13.92) and 47.3% vs All-Opus ($7.48).
 
-Interactive Circos Astrolabe + Act 5 Claude Code LP Router:
+Honest limits: use plain code where rules are rigid; LEAD (Mar 2026) showed rare choke-points need short lookahead; auto-splitting messy tasks remains open.
+
+Interactive visual + Claude Code LP router:
 https://mithridatemelik.github.io/books/smallest-model-first/
 
-All public books, PDFs, notebooks & runnable Python/LP proofs:
+Books, PDFs & runnable code:
 https://mithridatemelik.github.io/books/
 https://github.com/mithridatemelik/books
 
@@ -36,8 +31,8 @@ Lekin adade sokhta nashud be yak dar nazar.
 Tanho tu yaki va mo shumori digarem,
 Faqat tu doni, ki kujo ravi az yak to digar.
 
-Clickable sources:
-• Meyerson et al. (MAKER): https://arxiv.org/abs/2511.09030
-• Shojaee et al. (Apple): https://arxiv.org/abs/2506.06941
-• Sinha et al. (ICLR 2026): https://arxiv.org/abs/2509.09677
-• Pushkin & Abbé (LEAD): https://arxiv.org/abs/2603.06870
+Sources:
+• MAKER: https://arxiv.org/abs/2511.09030
+• Apple: https://arxiv.org/abs/2506.06941
+• ICLR '26: https://arxiv.org/abs/2509.09677
+• LEAD: https://arxiv.org/abs/2603.06870
