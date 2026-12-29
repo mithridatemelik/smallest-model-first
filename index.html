@@ -306,6 +306,98 @@ main { display: flex; flex-direction: column; gap: 16px; }
   padding: 6px 10px;
   min-block-size: 32px;
 }
+.lp-sliders {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(10, 14, 40, 0.72);
+  border: 1px solid var(--rule);
+}
+@media (max-width: 820px) { .lp-sliders { grid-template-columns: 1fr; } }
+.lp-slider-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.lp-slider-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+.lp-slider-top label {
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  color: var(--orbit);
+}
+.lp-slider-top output {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+}
+.lp-slider-item input[type="range"] {
+  inline-size: 100%;
+  block-size: 2rem;
+}
+.lp-slider-note {
+  font-size: 0.71rem;
+  color: var(--muted);
+  line-height: 1.3;
+}
+.lp-mix-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 9px 11px;
+  border-radius: 9px;
+  background: rgba(10, 14, 40, 0.82);
+  border: 1px solid var(--rule);
+}
+.lp-mix-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px 12px;
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+}
+.lp-mix-head strong { color: var(--gold); text-transform: uppercase; letter-spacing: 0.04em; }
+.lp-mix-head span { color: var(--orbit); }
+.lp-bar {
+  display: flex;
+  width: 100%;
+  height: 12px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--void);
+  border: 1px solid rgba(57, 67, 142, 0.6);
+}
+.lp-seg { height: 100%; transition: width 0.18s ease-out; }
+.lp-seg.haiku  { background: var(--gold); }
+.lp-seg.sonnet { background: var(--emerald); }
+.lp-seg.opus   { background: var(--orbit); }
+.lp-seg.fable  { background: var(--ember); }
+.lp-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--cream);
+}
+.lp-legend span { display: inline-flex; align-items: center; gap: 5px; }
+.lp-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.lp-policy {
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  color: var(--orbit);
+  line-height: 1.45;
+}
 
 /* Dynamic Live Tab Explainer Bar (Updates as user clicks Tabs 1 -> 5) */
 .tab-guide {
@@ -568,6 +660,20 @@ tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
 
   <main>
     <section class="stage-card" id="observatoryShell" aria-label="Unified Circos Astrolabe Proof Observatory">
+      <div class="dock" style="margin-block-start:0;margin-block-end:8px;" aria-label="Chapter navigation and playback">
+        <div class="dock-group" role="group" aria-label="Cinema chapters">
+          <button type="button" class="btn active" data-scene="0">1 &middot; 80&times; Rings</button>
+          <button type="button" class="btn" data-scene="1">2 &middot; Collapse</button>
+          <button type="button" class="btn" data-scene="2">3 &middot; Core &amp; Chords</button>
+          <button type="button" class="btn" data-scene="3">4 &middot; Live</button>
+          <button type="button" class="btn" data-scene="4">5 &middot; Claude Code LP</button>
+        </div>
+        <div class="dock-group">
+          <button type="button" class="btn gold" id="playToggle">Pause</button>
+          <button type="button" class="btn" id="replayBtn">Replay</button>
+        </div>
+      </div>
+
       <div class="tab-guide" aria-live="polite">
         <span class="tab-guide-text" id="tabGuideText"><b>TAB 1 &middot; 80&times; PRICE RINGS:</b> Every nested circle&rsquo;s area equals its official December 2026 output token price &mdash; from $0.50/M at the golden center to $40/M on the coral outer rim.</span>
         <span class="tab-guide-hint" id="tabGuideHint">Next: click Tab 2 to see where giant models shatter &rarr;</span>
@@ -577,15 +683,9 @@ tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
         <div class="progress-bar" aria-hidden="true"><div class="progress-fill" id="cinemaProgress"></div></div>
       </div>
 
-      <div class="dock" aria-label="Playback and simulation controls">
-        <div class="dock-group" role="group" aria-label="Cinema chapters">
-          <button type="button" class="btn gold" id="playToggle">Pause</button>
-          <button type="button" class="btn" id="replayBtn">Replay</button>
-          <button type="button" class="btn active" data-scene="0">1 &middot; 80&times; Rings</button>
-          <button type="button" class="btn" data-scene="1">2 &middot; Collapse</button>
-          <button type="button" class="btn" data-scene="2">3 &middot; Core &amp; Chords</button>
-          <button type="button" class="btn" data-scene="3">4 &middot; Live</button>
-          <button type="button" class="btn" data-scene="4">5 &middot; Claude Code LP</button>
+      <div class="dock" aria-label="Interactive sandbox controls">
+        <div class="dock-group" style="font-size:0.78rem;color:var(--orbit);">
+          <span><strong style="color:var(--gold);">Gold dot</strong> = 1 checked step &middot; <strong style="color:var(--emerald);">Emerald</strong> = <em>k</em>-vote consensus &middot; <strong style="color:var(--ember);">Coral</strong> = 1-shot collapse &amp; $40/M rim &middot; <a href="https://github.com/mithridatemelik/books/tree/main/projects/05_smallest_model_first">Python LP &nearr;</a></span>
         </div>
 
         <div class="dock-group">
@@ -612,16 +712,10 @@ tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
           <button type="button" class="btn" id="burstBtn">Trial</button>
         </div>
       </div>
-
-      <div style="margin-top:10px;padding:10px 14px;border-radius:10px;background:rgba(5,8,22,0.72);border:1px solid var(--rule);display:flex;flex-wrap:wrap;gap:6px 18px;font-size:0.79rem;color:var(--orbit);line-height:1.45;">
-        <span><strong style="color:var(--gold);">Dots:</strong> Each dot = an atomic, verifiable decision step (not an arbitrary chunk) moving from 1 to 1,048,575.</span>
-        <span><strong style="color:var(--emerald);">Colors:</strong> <span style="color:var(--gold);">Gold</span> = clean step &middot; <span style="color:var(--emerald);">Emerald</span> = <em>k</em>-vote consensus &middot; <span style="color:var(--ember);">Coral</span> = monolithic collapse wall &amp; $40/M frontier ring.</span>
-        <span><strong style="color:var(--cyan);">Rings &amp; Code:</strong> Ring area = Dec 2026 output price ($0.50 &rarr; $40/M, 80&times; spread); Act 5 solves the exact LP (&minus;71.7% in Claude Code) &mdash; <a href="https://github.com/mithridatemelik/books/tree/main/projects/05_smallest_model_first">run the Python &amp; LP code &nearr;</a></span>
-      </div>
     </section>
 
-    <section class="layman-strip" id="askCalc" aria-label="Plain-English guide and interactive prompt savings calculator">
-      <p class="layman-lead"><strong>In plain English:</strong> Imagine stacking <strong>1,048,575 bricks</strong> where one slip ruins the whole tower. Paying one <strong>$40</strong> genius to do it in one breath fails early; paying a <strong>$0.50</strong> apprentice to check every single brick finishes with <strong>zero errors</strong> for under <strong>4%</strong> of the cost. Click <strong>Tabs 1&ndash;5</strong> above or test your own prompt below.</p>
+    <section class="layman-strip" id="askCalc" aria-label="Plain-English guide and live Linear Programming router">
+      <p class="layman-lead"><strong>In plain English:</strong> Imagine stacking <strong>1,048,575 bricks</strong> where one slip ruins the tower. Paying one <strong>$40</strong> genius in one breath fails early; paying a <strong>$0.50</strong> apprentice to check every brick finishes with <strong>zero errors</strong> for under <strong>4%</strong> of the cost. Dial your workload complexity and target SLA below to solve the exact routing LP live.</p>
       <div class="layman-pills">
         <div class="lpill gold"><b>&#9679; Each Dot = 1 Checked Step</b>One tiny, verifiable decision radiating outward from step 1 to 1,048,575.</div>
         <div class="lpill cyan"><b>&#9711; Circle Area = Model Price</b>Golden center &ldquo;1&rdquo; = $0.50/M (Haiku 5.5 / Luna); outer rim = $40/M (80&times; bigger area).</div>
@@ -631,59 +725,98 @@ tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
 
       <div class="ask-box">
         <div class="ask-head">
-          <h2 id="askHeading">Benchmark Cost &amp; Savings Calculator &mdash; Pick a Curated Scenario</h2>
-          <span class="ask-sub">Select a verified engineering or enterprise task below (and optionally scale total steps) to see exact Dec 2026 cost &amp; jump straight to the proof tab.</span>
+          <h2 id="askHeading">Live In-Browser Linear Programming Router &mdash; Complexity &amp; SLA Optimizer</h2>
+          <span class="ask-sub">Pick a curated workload, then dial verifiable-step share, target SLA, and error pressure to solve the exact Dec 2026 LP live in your browser (matches <code>scipy.optimize.linprog</code>).</span>
         </div>
         <div class="ask-presets" role="group" aria-label="Quick scenario shortcuts">
-          <button type="button" class="preset-btn" data-preset="claude" aria-pressed="true">Claude Code Refactor (100 steps)</button>
+          <button type="button" class="preset-btn" data-preset="claude" aria-pressed="true">Claude Code Sprint (100 steps)</button>
           <button type="button" class="preset-btn" data-preset="agent" aria-pressed="false">1,000-Step AI Agent</button>
           <button type="button" class="preset-btn" data-preset="million" aria-pressed="false">1,048,575 Zero-Error Chain</button>
           <button type="button" class="preset-btn" data-preset="triage" aria-pressed="false">50,000 Support Tickets / Day</button>
         </div>
-        <form class="ask-form" id="askForm" aria-labelledby="askHeading" novalidate>
+        <form class="ask-form" id="askForm" aria-labelledby="askHeading" novalidate style="grid-template-columns: minmax(240px, 2.2fr) minmax(120px, 0.8fr) auto;">
           <div class="ask-field">
             <label for="userTask">Curated task scenario</label>
             <select id="userTask" name="userTask">
-              <option value="claude" selected>Refactor 200 files in Claude Code (100 steps &middot; Verified scipy LP)</option>
-              <option value="agent">Run a 1,000-step verifiable AI agent (k=3 voted $0.50 core)</option>
+              <option value="claude" selected>Refactor 200 files in Claude Code (100 steps &middot; 75% verifiable &middot; 95% SLA)</option>
+              <option value="agent">Run a 1,000-step verifiable AI agent (95% verifiable &middot; k-voted core)</option>
               <option value="million">Complete 1,048,575 zero-error steps (MAKER 20-disk benchmark)</option>
-              <option value="triage">Classify 50,000 support tickets daily (95% small / 5% audit)</option>
-              <option value="invoices">Extract JSON from 10,000 invoices/contracts (schema-checked)</option>
-              <option value="tests">Generate &amp; verify 500 repo unit tests (Claude Code LP)</option>
-              <option value="docs">Translate &amp; lint 25,000 documentation strings (small-first)</option>
-              <option value="arch">Design distributed architecture (30% prep / 70% frontier)</option>
+              <option value="triage">Classify 50,000 support tickets daily (95% schema-checked)</option>
+              <option value="invoices">Extract JSON from 10,000 invoices/contracts (95% schema-checked)</option>
+              <option value="tests">Generate &amp; verify 500 repo unit tests (80% test-gated &middot; 95% SLA)</option>
+              <option value="docs">Translate &amp; lint 25,000 documentation strings (95% lint-checked)</option>
+              <option value="arch">Design distributed system architecture (30% prep &middot; 70% deep reasoning)</option>
             </select>
           </div>
           <div class="ask-field">
-            <label for="userSteps">Total steps</label>
+            <label for="userSteps">Total steps (S)</label>
             <input type="number" id="userSteps" name="userSteps" inputmode="numeric" min="1" max="5000000" value="100" required>
           </div>
-          <div class="ask-field">
-            <label for="userMix">Routing model</label>
-            <select id="userMix" name="userMix">
-              <option value="claude" selected>Claude Code Sprint LP (45% routine &middot; 30% tests &middot; 25% deep)</option>
-              <option value="agent">Verifiable Agent Chain (k-voted $0.50 core)</option>
-              <option value="triage">Bulk Classification / Extraction (95% small &middot; 5% review)</option>
-              <option value="deep">Heavy Architecture / Proof (30% small &middot; 70% frontier)</option>
-            </select>
-          </div>
-          <button type="submit" class="btn gold ask-submit">Calculate Savings</button>
+          <button type="submit" class="btn gold ask-submit">Solve LP</button>
         </form>
+
+        <div class="lp-sliders" role="group" aria-label="Task complexity and reliability LP controls">
+          <div class="lp-slider-item">
+            <div class="lp-slider-top">
+              <label for="verifSlider">Verifiable / Checked Steps</label>
+              <output id="verifOut" for="verifSlider">75%</output>
+            </div>
+            <input type="range" id="verifSlider" min="0" max="100" step="5" value="75" aria-valuetext="75 percent verifiable steps">
+            <span class="lp-slider-note" id="verifNote">45% routine + 30% test-gated &middot; 25% hard reasoning</span>
+          </div>
+          <div class="lp-slider-item">
+            <div class="lp-slider-top">
+              <label for="slaSlider">Target End-to-End SLA</label>
+              <output id="slaOut" for="slaSlider">95.0%</output>
+            </div>
+            <input type="range" id="slaSlider" min="80" max="99.5" step="0.5" value="95" aria-valuetext="95.0 percent target reliability">
+            <span class="lp-slider-note" id="slaNote">Risk budget &minus;ln(0.950) = 0.0513 nats</span>
+          </div>
+          <div class="lp-slider-item">
+            <div class="lp-slider-top">
+              <label for="complexSlider">Complexity / Error Pressure</label>
+              <output id="complexOut" for="complexSlider">1.0&times;</output>
+            </div>
+            <input type="range" id="complexSlider" min="0.5" max="2.5" step="0.1" value="1.0" aria-valuetext="1.0x baseline error complexity">
+            <span class="lp-slider-note" id="complexNote">Scales per-step error rate q across all 4 tiers</span>
+          </div>
+        </div>
+
+        <div class="lp-mix-wrap" aria-live="polite">
+          <div class="lp-mix-head">
+            <strong id="lpModeTag">Exact LP Optimal Model Mix (Dec 2026)</strong>
+            <span id="lpShadowTag">Shadow price &lambda; = $231/nat &middot; Feasibility: Exact LP Optimum</span>
+          </div>
+          <div class="lp-bar" role="img" aria-label="Optimal model allocation split across Haiku, Sonnet, Opus, and Fable">
+            <div class="lp-seg haiku"  id="barHaiku"  style="width:69.5%"></div>
+            <div class="lp-seg sonnet" id="barSonnet" style="width:5.5%"></div>
+            <div class="lp-seg opus"   id="barOpus"   style="width:18%"></div>
+            <div class="lp-seg fable"  id="barFable"  style="width:7%"></div>
+          </div>
+          <div class="lp-legend" id="lpLegend">
+            <span><i class="lp-dot" style="background:var(--gold)"></i>Haiku 5.5 ($0.50/M): <b>69.5%</b></span>
+            <span><i class="lp-dot" style="background:var(--emerald)"></i>Sonnet 5.6 ($10/M): <b>5.5%</b></span>
+            <span><i class="lp-dot" style="background:var(--orbit)"></i>Opus 5.6 ($20/M): <b>18.0%</b></span>
+            <span><i class="lp-dot" style="background:var(--ember)"></i>Fable 5.2 ($40/M): <b>7.0%</b></span>
+          </div>
+          <div class="lp-policy" id="lpPolicy">Routine (45): 100% Haiku &middot; Test-Gated (30): 82% Haiku / 18% Sonnet &middot; Refactors (18): 100% Opus &middot; Choke-Points (7): 100% Fable</div>
+        </div>
+
         <div class="ask-result" id="askResult" aria-live="polite" aria-atomic="true">
           <div class="ask-stat ember">
             <span class="ask-stat-k">All-Flagship ($40/M)</span>
             <output class="ask-stat-v" id="outFlagship">$13.92</output>
-            <span class="ask-stat-sub" id="outFlagshipSub">100 steps &middot; 1-shot risk rises past 255 steps</span>
+            <span class="ask-stat-sub" id="outFlagshipSub">100 steps &middot; 99.0% SLA paying $40/M on every step</span>
           </div>
           <div class="ask-stat gold">
-            <span class="ask-stat-k">Smallest-Model-First</span>
+            <span class="ask-stat-k">LP-Optimal Mix</span>
             <output class="ask-stat-v" id="outRouted">$3.94</output>
-            <span class="ask-stat-sub" id="outRoutedSub">95.0% SLA &middot; 45 Haiku / 30 mixed / 25 Opus-Fable</span>
+            <span class="ask-stat-sub" id="outRoutedSub">95.0% SLA &middot; exact minimum-cost routing</span>
           </div>
           <div class="ask-stat save">
             <span class="ask-stat-k">Verified Savings</span>
             <output class="ask-stat-v" id="outSavings">$9.98 (&minus;71.7%)</output>
-            <span class="ask-stat-sub" id="outSavingsSub">Beats All-Sonnet ($4.56 @ 90.4%) by 13.6%</span>
+            <span class="ask-stat-sub" id="outSavingsSub">Beats All-Sonnet ($4.56 @ 90.4%) &amp; All-Opus ($7.48)</span>
           </div>
           <div class="ask-plan">
             <span id="outHow"><strong>End-to-end plan:</strong> Route search/lint to $0.50 Haiku 5.5, gate edits with tests (82% Haiku / 18% Sonnet), escalate only the 25 complex refactors.</span>
@@ -1728,22 +1861,56 @@ Links &amp; Proofs:
   });
   vidDialog.addEventListener("close", () => { if (vidEl) vidEl.pause(); });
 
-  // Curated Benchmark-Backed Savings Calculator (Dec 2026 pricing + exact MAKER & scipy LP economics)
+  // Exact In-Browser Linear Programming Router (Dec 2026 official pricing — identical to claude_code_lp_optimizer.py)
+  const LP_TIERS = [
+    { id: "haiku",  name: "Haiku 5.5",  pin: 0.10, pout: 0.50, color: "var(--gold)" },
+    { id: "sonnet", name: "Sonnet 5.6", pin: 2.00, pout: 10.0, color: "var(--emerald)" },
+    { id: "opus",   name: "Opus 5.6",   pin: 4.00, pout: 20.0, color: "var(--orbit)" },
+    { id: "fable",  name: "Fable 5.2",  pin: 8.00, pout: 40.0, color: "var(--ember)" }
+  ];
+
+  // Exact 4 task complexity classes matching claude_code_lp_optimizer.py (default 75% verif = [45, 30, 18, 7])
+  const LP_CLASSES = [
+    {
+      short: "Routine",
+      tin: 6000, tout: 800,
+      perf: { haiku: [2.05, 0.9997], sonnet: [1.00, 0.9998], opus: [1.00, 0.9999], fable: [1.00, 0.99995] }
+    },
+    {
+      short: "Test-Gated",
+      tin: 10000, tout: 1400,
+      perf: { haiku: [2.40, 0.9992], sonnet: [1.15, 0.9996], opus: [1.05, 0.9998], fable: [1.00, 0.9999] }
+    },
+    {
+      short: "Refactors",
+      tin: 16000, tout: 2200,
+      perf: { haiku: [3.20, 0.9880], sonnet: [1.35, 0.9991], opus: [1.10, 0.9997], fable: [1.00, 0.9999] }
+    },
+    {
+      short: "Choke-Points",
+      tin: 24000, tout: 3200,
+      perf: { haiku: [4.00, 0.9400], sonnet: [2.10, 0.9910], opus: [1.25, 0.9985], fable: [1.05, 0.9996] }
+    }
+  ];
+
   const ASK_PRESETS = {
-    claude:   { label: "Refactor 200 files in Claude Code", steps: 100,     mix: "claude" },
-    agent:    { label: "Run a 1,000-step verifiable AI agent", steps: 1000, mix: "agent" },
-    million:  { label: "Complete 1,048,575 zero-error steps", steps: 1048575, mix: "agent" },
-    triage:   { label: "Classify 50,000 support tickets daily", steps: 50000, mix: "triage" },
-    invoices: { label: "Extract JSON from 10,000 invoices/contracts", steps: 10000, mix: "triage" },
-    tests:    { label: "Generate & verify 500 repo unit tests", steps: 500, mix: "claude" },
-    docs:     { label: "Translate & lint 25,000 documentation strings", steps: 25000, mix: "triage" },
-    arch:     { label: "Design distributed system architecture", steps: 50, mix: "deep" }
+    claude:   { label: "Refactor 200 files in Claude Code",            steps: 100,     verif: 75,  sla: 95.0, complex: 1.0, tokenScale: 1.0 },
+    agent:    { label: "Run a 1,000-step verifiable AI agent",         steps: 1000,    verif: 100, sla: 95.0, complex: 1.0, tokenScale: 0.28 },
+    million:  { label: "Complete 1,048,575 zero-error steps",          steps: 1048575, verif: 100, sla: 95.0, complex: 1.0, tokenScale: 0.28 },
+    triage:   { label: "Classify 50,000 support tickets daily",        steps: 50000,   verif: 95,  sla: 95.0, complex: 0.7, tokenScale: 0.25 },
+    invoices: { label: "Extract JSON from 10,000 invoices/contracts",  steps: 10000,   verif: 95,  sla: 96.0, complex: 0.8, tokenScale: 0.30 },
+    tests:    { label: "Generate & verify 500 repo unit tests",        steps: 500,     verif: 80,  sla: 95.0, complex: 1.0, tokenScale: 0.85 },
+    docs:     { label: "Translate & lint 25,000 documentation strings",steps: 25000,   verif: 95,  sla: 95.0, complex: 0.6, tokenScale: 0.25 },
+    arch:     { label: "Design distributed system architecture",       steps: 50,      verif: 30,  sla: 95.0, complex: 1.3, tokenScale: 1.0 }
   };
+
   const presetBtns = Array.from(document.querySelectorAll(".preset-btn"));
   const askForm = $("askForm");
   const userTaskEl = $("userTask");
   const userStepsEl = $("userSteps");
-  const userMixEl = $("userMix");
+  const verifEl = $("verifSlider");
+  const slaEl = $("slaSlider");
+  const complexEl = $("complexSlider");
   const jumpProofBtn = $("jumpProofBtn");
 
   function fmtUsdExact(v) {
@@ -1752,77 +1919,259 @@ Links &amp; Proofs:
     return "$" + v.toFixed(2);
   }
 
-  function runSavingsCalc() {
-    const rawSteps = Number(userStepsEl.value);
-    const steps = Number.isFinite(rawSteps) && rawSteps >= 1 ? Math.min(5000000, Math.round(rawSteps)) : 100;
-    const mix = userMixEl.value;
-    const presetObj = ASK_PRESETS[userTaskEl.value] || ASK_PRESETS.claude;
-    const taskLabel = presetObj.label;
+  function syncRangeVisual(el) {
+    el.style.setProperty("--attr-min", el.min);
+    el.style.setProperty("--attr-max", el.max);
+    el.style.setProperty("--control-value", el.value);
+  }
 
-    let flagshipCost, routedCost, routedSub, savingsSub, howText, targetScene, jumpLabel;
-    if (mix === "claude") {
-      // Exact scipy.optimize.linprog per-100-step scaling: $13.92 All-Fable, $7.48 All-Opus, $4.56 All-Sonnet, $3.94 LP-routed
-      const scale = steps / 100;
-      flagshipCost = 13.92 * scale;
-      routedCost = 3.94 * scale;
-      const sonnetCost = 4.56 * scale;
-      const r1 = Math.round(steps * 0.45), r2 = Math.round(steps * 0.30), r3 = Math.max(0, steps - r1 - r2);
-      routedSub = `95.0% SLA · ${fmtInt(r1)} Haiku / ${fmtInt(r2)} mixed / ${fmtInt(r3)} Opus-Fable`;
-      savingsSub = `Also beats All-Sonnet (${fmtUsdExact(sonnetCost)} @ 90.4%) by 13.6%`;
-      howText = `For "${taskLabel}": send ${fmtInt(r1)} routine steps to $0.50 Haiku 5.5, gate ${fmtInt(r2)} test edits (82% Haiku / 18% Sonnet), and escalate only ${fmtInt(r3)} deep refactors.`;
-      targetScene = 4;
-      jumpLabel = "See Proof in Tab 5 (Claude Code LP) \u2192";
-    } else if (mix === "agent") {
-      // Exact MAKER Gambler's Ruin scaling using gpt-4.1-mini q=0.22%, 538 out tokens/step @ $0.50/M core vs $40/M flagship
-      const q = 0.0022, p = 1 - q, r = q / p;
-      const k = Math.max(1, Math.ceil(Math.log(Math.pow(0.95, -1 / steps) - 1) / Math.log(r)));
-      const callsPerStep = k / (p - q);
-      const tokM = (steps * 538) / 1e6;
-      flagshipCost = tokM * 40.0;
-      routedCost = tokM * callsPerStep * 0.50;
-      const pClean = Math.pow(1 / (1 + Math.pow(r, k)), steps);
-      routedSub = `${fmtPct(pClean)} clean · k=${k} votes (${callsPerStep.toFixed(2)}× calls @ $0.50/M)`;
-      savingsSub = steps > 2100
-        ? `Flagship 1-shot collapses ~2,100 steps (ICLR '26); voted core finishes cleanly`
-        : `Checked $0.50/M core beats 1× $40/M pass on both cost & reliability`;
-      howText = `For "${taskLabel}": isolate each of ${fmtInt(steps)} verifiable steps, run $0.50/M core with ahead-by-${k} voting, and drop red-flagged malformed outputs.`;
-      targetScene = steps > 255 ? 2 : 3;
-      jumpLabel = steps > 255 ? "See Proof in Tab 3 (Core & Chords) \u2192" : "Test Live in Tab 4 (Sandbox) \u2192";
-    } else if (mix === "triage") {
-      // High-volume structured extraction / classification (~500 out tokens/item; 95% $0.50 Haiku + 5% $10 Sonnet audit)
-      const tokM = (steps * 500) / 1e6;
-      flagshipCost = tokM * 40.0;
-      routedCost = tokM * (0.95 * 0.50 + 0.05 * 10.0);
-      routedSub = `95% $0.50 Haiku 5.5 + 5% $10 Sonnet edge-case review`;
-      savingsSub = `At 80× price spread, small-first routing cuts bulk triage bills by 97.6%`;
-      howText = `For "${taskLabel}": run ${fmtInt(Math.round(steps * 0.95))} items on $0.50/M Haiku with JSON schema checks; escalate only the ${fmtInt(Math.max(1, Math.round(steps * 0.05)))} low-confidence edge cases.`;
-      targetScene = 0;
-      jumpLabel = "See 80× Price Rings in Tab 1 \u2192";
-    } else {
-      // Deep architecture workload (30% routine Haiku, 30% Opus $20, 40% Fable $40)
-      const tokM = (steps * 3480) / 1e6;
-      flagshipCost = tokM * 40.0;
-      routedCost = tokM * (0.30 * 0.50 + 0.30 * 20.0 + 0.40 * 40.0);
-      routedSub = `30% Haiku prep · 30% Opus $20 · 40% Fable $40`;
-      savingsSub = `Even on heavy architecture tasks, separating prep saves 44.6%`;
-      howText = `For "${taskLabel}": keep deep proofs on Opus/Fable, but strip out context-gathering and formatting into $0.50/M Haiku first.`;
-      targetScene = 4;
-      jumpLabel = "See Routing Mix in Tab 5 \u2192";
+  // Exact Multiple-Choice Continuous Knapsack LP solver (mathematically identical to scipy.optimize.linprog HiGHS)
+  function solveExactLP(classSteps, targetSLA, complexMult, tokenScale) {
+    const rMax = -Math.log(targetSLA);
+    const classCostRisk = [];
+    const hullEdges = [];
+    const activeAlloc = []; // per class: { mA, fracA, mB, fracB }
+
+    // Baselines if 100% of all steps go to one tier
+    const baselines = LP_TIERS.map(() => ({ cost: 0, risk: 0 }));
+
+    LP_CLASSES.forEach((cls, ci) => {
+      const n = classSteps[ci];
+      const pts = LP_TIERS.map((tier, mi) => {
+        const [calls, baseP] = cls.perf[tier.id];
+        const baseQ = 1 - baseP;
+        const effQ = Math.min(0.45, Math.max(1e-7, baseQ * complexMult));
+        const effP = 1 - effQ;
+        const sCost = calls * ((cls.tin * tokenScale) * tier.pin + (cls.tout * tokenScale) * tier.pout) / 1e6;
+        const C = n * sCost;
+        const R = n * (-Math.log(effP));
+        baselines[mi].cost += C;
+        baselines[mi].risk += R;
+        return { mi, C, R, sCost, effQ, effP };
+      });
+      classCostRisk.push(pts);
+
+      if (n <= 0) {
+        activeAlloc.push({ mA: 0, fracA: 1, mB: 0, fracB: 0 });
+        return;
+      }
+
+      // Build lower convex hull in (risk descending, cost ascending)
+      const sorted = pts.slice().sort((a, b) => a.C - b.C || a.R - b.R);
+      const pareto = [];
+      for (const pt of sorted) {
+        if (pareto.length === 0 || pt.R < pareto[pareto.length - 1].R - 1e-15) {
+          pareto.push(pt);
+        }
+      }
+      const hull = [];
+      for (const pt of pareto) {
+        while (hull.length >= 2) {
+          const a = hull[hull.length - 2];
+          const b = hull[hull.length - 1];
+          const s1 = (b.C - a.C) / (a.R - b.R);
+          const s2 = (pt.C - b.C) / (b.R - pt.R);
+          if (s2 <= s1 + 1e-12) hull.pop();
+          else break;
+        }
+        hull.push(pt);
+      }
+
+      activeAlloc.push({ mA: hull[0].mi, fracA: 1, mB: hull[0].mi, fracB: 0 });
+      for (let h = 0; h < hull.length - 1; h++) {
+        const from = hull[h], to = hull[h + 1];
+        const dR = from.R - to.R;
+        const dC = to.C - from.C;
+        if (dR > 1e-15) {
+          hullEdges.push({ ci, fromMi: from.mi, toMi: to.mi, dR, dC, slope: dC / dR });
+        }
+      }
+    });
+
+    // Start at cheapest vertex per class
+    let curCost = 0, curRisk = 0;
+    LP_CLASSES.forEach((_, ci) => {
+      const pt = classCostRisk[ci][activeAlloc[ci].mA];
+      curCost += pt.C;
+      curRisk += pt.R;
+    });
+
+    hullEdges.sort((a, b) => a.slope - b.slope);
+    let shadowPrice = 0;
+
+    for (const e of hullEdges) {
+      if (curRisk <= rMax + 1e-12) break;
+      if (curRisk - e.dR >= rMax - 1e-12) {
+        curRisk -= e.dR;
+        curCost += e.dC;
+        activeAlloc[e.ci] = { mA: e.toMi, fracA: 1, mB: e.toMi, fracB: 0 };
+        shadowPrice = e.slope;
+      } else {
+        const frac = Math.max(0, Math.min(1, (curRisk - rMax) / e.dR));
+        curRisk = rMax;
+        curCost += frac * e.dC;
+        activeAlloc[e.ci] = { mA: e.fromMi, fracA: 1 - frac, mB: e.toMi, fracB: frac };
+        shadowPrice = e.slope;
+        break;
+      }
     }
 
-    const saved = Math.max(0, flagshipCost - routedCost);
+    const feasible = curRisk <= rMax + 1e-9;
+    return { feasible, cost: curCost, risk: curRisk, rel: Math.exp(-curRisk), shadowPrice, alloc: activeAlloc, baselines };
+  }
+
+  function runSavingsCalc() {
+    syncRangeVisual(verifEl);
+    syncRangeVisual(slaEl);
+    syncRangeVisual(complexEl);
+
+    const rawSteps = Number(userStepsEl.value);
+    const steps = Number.isFinite(rawSteps) && rawSteps >= 1 ? Math.min(5000000, Math.round(rawSteps)) : 100;
+    const verifPct = Number(verifEl.value);
+    const v = verifPct / 100;
+    const slaPct = Number(slaEl.value);
+    const targetSLA = slaPct / 100;
+    const complexMult = Number(complexEl.value);
+    const presetObj = ASK_PRESETS[userTaskEl.value] || ASK_PRESETS.claude;
+
+    // Split total steps across the 4 complexity classes: at v=0.75 & S=100 -> exact [45, 30, 18, 7]
+    const n0 = Math.round(steps * 0.60 * v);
+    const n1 = Math.round(steps * v) - n0;
+    const nHard = steps - n0 - n1;
+    const n2 = Math.round(nHard * 0.72);
+    const n3 = Math.max(0, nHard - n2);
+    const classSteps = [n0, n1, n2, n3];
+
+    $("verifOut").textContent = `${verifPct}%`;
+    verifEl.setAttribute("aria-valuetext", `${verifPct} percent verifiable steps`);
+    $("verifNote").textContent = `${fmtInt(n0)} routine + ${fmtInt(n1)} test-gated · ${fmtInt(n2 + n3)} hard reasoning`;
+
+    $("slaOut").textContent = `${slaPct.toFixed(1)}%`;
+    slaEl.setAttribute("aria-valuetext", `${slaPct.toFixed(1)} percent target reliability`);
+    $("slaNote").textContent = `Risk budget \u2212ln(${targetSLA.toFixed(3)}) = ${(-Math.log(targetSLA)).toFixed(4)} nats`;
+
+    $("complexOut").textContent = `${complexMult.toFixed(1)}\u00D7`;
+    complexEl.setAttribute("aria-valuetext", `${complexMult.toFixed(1)}x error pressure`);
+    const haikuHardQ = Math.min(45, 1.2 * complexMult).toFixed(1);
+    const fableHardQ = Math.min(45, 0.04 * complexMult).toFixed(2);
+    $("complexNote").textContent = `Hard-step q: Haiku ~${haikuHardQ}% · Fable ~${fableHardQ}%`;
+
+    const lp = solveExactLP(classSteps, targetSLA, complexMult, presetObj.tokenScale);
+    const flagshipCost = lp.baselines[3].cost;
+    const opusCost = lp.baselines[2].cost;
+    const sonnetCost = lp.baselines[1].cost;
+    const sonnetRel = Math.exp(-lp.baselines[1].risk);
+    const fableRel = Math.exp(-lp.baselines[3].risk);
+
+    let finalCost, finalRel, modeTag, shadowTag, howText, targetScene, jumpLabel;
+    let tierShares = [0, 0, 0, 0];
+    let policyParts = [];
+
+    if (lp.feasible) {
+      finalCost = lp.cost;
+      finalRel = lp.rel;
+      modeTag = "Exact LP Optimal Model Mix (Dec 2026)";
+      shadowTag = lp.shadowPrice > 0
+        ? `Shadow price \u03BB = ${fmtUsdExact(lp.shadowPrice)}/nat · Status: Exact LP Optimum`
+        : "Unconstrained Optimum (100% Haiku meets SLA)";
+
+      LP_CLASSES.forEach((cls, ci) => {
+        const n = classSteps[ci];
+        if (n <= 0) return;
+        const al = lp.alloc[ci];
+        tierShares[al.mA] += (n * al.fracA) / steps;
+        tierShares[al.mB] += (n * al.fracB) / steps;
+        if (al.fracB > 0.005) {
+          policyParts.push(`${cls.short} (${fmtInt(n)}): ${Math.round(al.fracA * 100)}% ${LP_TIERS[al.mA].name.split(" ")[0]} / ${Math.round(al.fracB * 100)}% ${LP_TIERS[al.mB].name.split(" ")[0]}`);
+        } else {
+          policyParts.push(`${cls.short} (${fmtInt(n)}): 100% ${LP_TIERS[al.mA].name.split(" ")[0]}`);
+        }
+      });
+
+      const pctHaiku = Math.round(tierShares[0] * 100);
+      howText = `For "${presetObj.label}": the exact LP routes ${pctHaiku}% of steps to $0.50/M Haiku 5.5, reserving higher tiers only where log-risk requires it to hold ${slaPct.toFixed(1)}% SLA.`;
+      targetScene = 4;
+      jumpLabel = "See Proof in Tab 5 (Claude Code LP) \u2192";
+    } else {
+      // Single-pass LP infeasible even at 100% Fable -> switch transparently to MAKER ahead-by-k voting on verifiable steps!
+      const verifSteps = n0 + n1;
+      const qCore = Math.min(0.35, 0.0022 * complexMult);
+      const pCore = 1 - qCore;
+      const rCore = qCore / pCore;
+      const kVote = verifSteps > 0
+        ? Math.max(2, Math.ceil(Math.log(Math.pow(targetSLA, -1 / verifSteps) - 1) / Math.log(rCore)))
+        : 3;
+      const callsPerStep = kVote / (pCore - qCore);
+      const coreOutTok = 538;
+      const verifCost = verifSteps > 0 ? ((verifSteps * coreOutTok) / 1e6) * callsPerStep * 0.50 : 0;
+      // Unverifiable steps stay on Fable 5.2
+      const hardCost = (n2 > 0 ? lp.baselines[3].cost * (n2 / steps) : 0) + (n3 > 0 ? lp.baselines[3].cost * (n3 / steps) : 0);
+      const hardRisk = (n2 * (-Math.log(Math.max(0.55, 1 - 0.0001 * complexMult)))) + (n3 * (-Math.log(Math.max(0.55, 1 - 0.0004 * complexMult))));
+      const verifRel = verifSteps > 0 ? Math.pow(1 / (1 + Math.pow(rCore, kVote)), verifSteps) : 1;
+      finalCost = verifCost + (nHard > 0 ? hardCost : 0);
+      finalRel = verifRel * Math.exp(-hardRisk);
+
+      // Compute flagship baseline on the same MAKER token scale when 100% verifiable
+      const cmpFlagship = verifSteps === steps
+        ? ((steps * coreOutTok) / 1e6) * 40.0
+        : flagshipCost;
+
+      tierShares = [verifSteps / steps, 0, 0, nHard / steps];
+      modeTag = `MAKER Ahead-by-k Voting Activated (k = ${kVote}, ${callsPerStep.toFixed(2)}\u00D7 calls @ $0.50/M)`;
+      shadowTag = nHard > 0
+        ? `Single-pass LP infeasible past ~2K steps; ${fmtInt(verifSteps)} verifiable steps voted, ${fmtInt(nHard)} hard steps on Fable`
+        : `Single-pass Fable collapses (~2,100 steps, ICLR '26); ahead-by-${kVote} voting clears ${fmtInt(steps)} steps cleanly!`;
+
+      policyParts = [
+        verifSteps > 0 ? `Verifiable (${fmtInt(verifSteps)}): $0.50 Core w/ k=${kVote} voting (${callsPerStep.toFixed(2)}\u00D7 calls)` : "",
+        nHard > 0 ? `Unverifiable (${fmtInt(nHard)}): 100% Fable 5.2 (decompose further to raise SLA)` : ""
+      ].filter(Boolean);
+
+      howText = `Single-pass frontier models fail ${slaPct.toFixed(1)}% SLA at ${fmtInt(steps)} steps. Switching verifiable steps to $0.50/M core with ahead-by-${kVote} voting achieves ${fmtPct(finalRel)} clean for ${fmtUsdExact(finalCost)}.`;
+      targetScene = 2;
+      jumpLabel = "See k-Vote Core Proof in Tab 3 \u2192";
+
+      // Update outputs using cmpFlagship for accurate apples-to-apples comparison
+      const savedM = Math.max(0, cmpFlagship - finalCost);
+      const pctM = cmpFlagship > 0 ? (savedM / cmpFlagship) * 100 : 0;
+      $("outFlagship").textContent = fmtUsdExact(cmpFlagship);
+      $("outFlagshipSub").textContent = `${fmtInt(steps)} steps · 1-shot collapses past ~2,100 steps (ICLR '26)`;
+      $("outRouted").textContent = fmtUsdExact(finalCost);
+      $("outRoutedSub").textContent = `${fmtPct(finalRel)} clean · k=${kVote} voted $0.50/M core`;
+      $("outSavings").textContent = `${fmtUsdExact(savedM)} (\u2212${pctM.toFixed(1)}%)`;
+      $("outSavingsSub").textContent = `Voted $0.50 core finishes cleanly where 1\u00D7 $40/M shatters`;
+      updateMixVisual(tierShares, modeTag, shadowTag, policyParts, howText, targetScene, jumpLabel);
+      return;
+    }
+
+    const saved = Math.max(0, flagshipCost - finalCost);
     const pct = flagshipCost > 0 ? (saved / flagshipCost) * 100 : 0;
+    const vsSonnet = sonnetCost > 0 ? ((1 - finalCost / sonnetCost) * 100).toFixed(1) : "0.0";
 
     $("outFlagship").textContent = fmtUsdExact(flagshipCost);
     $("outFlagshipSub").textContent = steps > 2100
       ? `${fmtInt(steps)} steps · 1-shot collapses past ~2,100 steps (ICLR '26)`
-      : steps > 255
-        ? `${fmtInt(steps)} steps · 1-shot error risk rises past 255 steps`
-        : `${fmtInt(steps)} steps · paying $40/M on every step`;
-    $("outRouted").textContent = fmtUsdExact(routedCost);
-    $("outRoutedSub").textContent = routedSub;
+      : `${fmtInt(steps)} steps · ${fmtPct(fableRel)} SLA paying $40/M on every step`;
+    $("outRouted").textContent = fmtUsdExact(finalCost);
+    $("outRoutedSub").textContent = `${fmtPct(finalRel)} SLA · exact LP minimum-cost mix`;
     $("outSavings").textContent = `${fmtUsdExact(saved)} (\u2212${pct.toFixed(1)}%)`;
-    $("outSavingsSub").textContent = savingsSub;
+    $("outSavingsSub").textContent = finalCost < sonnetCost
+      ? `Beats All-Sonnet (${fmtUsdExact(sonnetCost)} @ ${fmtPct(sonnetRel)}) by ${vsSonnet}% & All-Opus (${fmtUsdExact(opusCost)})`
+      : `Saves ${((1 - finalCost / opusCost) * 100).toFixed(1)}% vs All-Opus (${fmtUsdExact(opusCost)}) at ${fmtPct(finalRel)} SLA`;
+    updateMixVisual(tierShares, modeTag, shadowTag, policyParts, howText, targetScene, jumpLabel);
+  }
+
+  function updateMixVisual(shares, modeTag, shadowTag, policyParts, howText, targetScene, jumpLabel) {
+    $("lpModeTag").textContent = modeTag;
+    $("lpShadowTag").textContent = shadowTag;
+    $("barHaiku").style.width  = `${(shares[0] * 100).toFixed(1)}%`;
+    $("barSonnet").style.width = `${(shares[1] * 100).toFixed(1)}%`;
+    $("barOpus").style.width   = `${(shares[2] * 100).toFixed(1)}%`;
+    $("barFable").style.width  = `${(shares[3] * 100).toFixed(1)}%`;
+    $("lpLegend").innerHTML = LP_TIERS.map((t, i) =>
+      `<span><i class="lp-dot" style="background:${t.color}"></i>${t.name} ($${t.pout === 0.5 ? "0.50" : t.pout}/M): <b>${(shares[i] * 100).toFixed(1)}%</b></span>`
+    ).join("");
+    $("lpPolicy").textContent = policyParts.join(" \u00B7 ");
     $("outHow").innerHTML = `<strong>End-to-end plan:</strong> ${howText.replace(/</g, "&lt;").replace(/>/g, "&gt;")}`;
     jumpProofBtn.dataset.targetScene = String(targetScene);
     jumpProofBtn.textContent = jumpLabel;
@@ -1833,7 +2182,9 @@ Links &amp; Proofs:
     if (!p) return;
     userTaskEl.value = key;
     userStepsEl.value = String(p.steps);
-    userMixEl.value = p.mix;
+    verifEl.value = String(p.verif);
+    slaEl.value = String(p.sla);
+    complexEl.value = String(p.complex);
     presetBtns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.preset === key)));
     runSavingsCalc();
   }
@@ -1843,7 +2194,10 @@ Links &amp; Proofs:
   });
 
   userTaskEl.addEventListener("change", () => applyScenario(userTaskEl.value));
-  userMixEl.addEventListener("change", () => runSavingsCalc());
+  verifEl.addEventListener("input", runSavingsCalc);
+  slaEl.addEventListener("input", runSavingsCalc);
+  complexEl.addEventListener("input", runSavingsCalc);
+  userStepsEl.addEventListener("input", runSavingsCalc);
 
   askForm.addEventListener("submit", (e) => {
     e.preventDefault();
